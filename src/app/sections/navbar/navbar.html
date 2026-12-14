@@ -1,0 +1,134 @@
+<mat-toolbar class="navbar">
+  <div class="container bar">
+    <a class="brand" routerLink="/" aria-label="SOFICloud home" i18n-aria-label>
+      <img src="images/soficloud.png" alt="SOFICloud" width="155" height="36">
+    </a>
+
+    <nav class="links" aria-label="Main" i18n-aria-label="Main navigation landmark label">
+      <button mat-button class="features-trigger" [class.active]="onFeaturePage()"
+              [matMenuTriggerFor]="featuresMenu" #trigger="matMenuTrigger" i18n="Navbar menu trigger">
+        Features
+        <mat-icon iconPositionEnd fontIcon="bi-chevron-down" class="chevron"
+                  [class.open]="trigger.menuOpen" />
+      </button>
+
+      <button mat-button class="features-trigger" [class.active]="onSolutionPage()"
+              [matMenuTriggerFor]="solutionsMenu" #solTrigger="matMenuTrigger" i18n="Navbar menu trigger">
+        Solutions
+        <mat-icon iconPositionEnd fontIcon="bi-chevron-down" class="chevron"
+                  [class.open]="solTrigger.menuOpen" />
+      </button>
+
+      @for (link of otherLinks; track link.label) {
+        <a mat-button [routerLink]="link.route" [fragment]="link.fragment"
+           [routerLinkActive]="link.fragment ? '' : 'active'">{{ link.label }}</a>
+      }
+      <button mat-button class="features-trigger" [class.active]="onWhyPage()"
+              [matMenuTriggerFor]="whyMenu" #whyTrigger="matMenuTrigger" i18n="Navbar menu trigger">
+        Why SOFICloud
+        <mat-icon iconPositionEnd fontIcon="bi-chevron-down" class="chevron"
+                  [class.open]="whyTrigger.menuOpen" />
+      </button>
+      <app-language-menu />
+      <a mat-flat-button [href]="whatsapp" target="_blank" rel="noopener" class="contact" i18n>Contact Us</a>
+    </nav>
+
+    <!-- On small screens the links collapse into the menu; the language button stays visible. -->
+    <div class="lang-mobile"><app-language-menu /></div>
+
+    <!-- Features dropdown (desktop): one column per group -->
+    <mat-menu #featuresMenu="matMenu" class="features-menu features-menu-wide">
+      <div class="feature-groups">
+        @for (group of featureGroups; track group.title) {
+          <div class="feature-group">
+            <span class="features-menu-label">{{ group.title }}</span>
+            @for (f of group.links; track f.route) {
+              <a mat-menu-item [routerLink]="f.route" routerLinkActive="active">
+                <span class="feature-icon"><mat-icon [fontIcon]="f.icon" /></span>
+                <span class="feature-text">
+                  <strong>{{ f.label }}</strong>
+                  <small>{{ f.text }}</small>
+                </span>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    </mat-menu>
+
+    <!-- Solutions dropdown (desktop) -->
+    <mat-menu #solutionsMenu="matMenu" class="features-menu">
+      <span class="features-menu-label" i18n>Solutions by industry</span>
+      @for (f of solutions; track f.route) {
+        <a mat-menu-item [routerLink]="f.route" routerLinkActive="active">
+          <span class="feature-icon"><mat-icon [fontIcon]="f.icon" /></span>
+          <span class="feature-text">
+            <strong>{{ f.label }}</strong>
+            <small>{{ f.text }}</small>
+          </span>
+        </a>
+      }
+    </mat-menu>
+
+    <!-- Why SOFICloud dropdown (desktop) -->
+    <mat-menu #whyMenu="matMenu" class="features-menu">
+      @for (f of whyLinks; track f.label) {
+        <a mat-menu-item [routerLink]="f.route" [fragment]="f.fragment">
+          <span class="feature-icon"><mat-icon [fontIcon]="f.icon" /></span>
+          <span class="feature-text">
+            <strong>{{ f.label }}</strong>
+            <small>{{ f.text }}</small>
+          </span>
+        </a>
+      }
+    </mat-menu>
+
+    <button mat-icon-button class="menu-toggle" [matMenuTriggerFor]="mobileMenu"
+            aria-label="Toggle navigation" i18n-aria-label>
+      <mat-icon fontIcon="bi-list" />
+    </button>
+
+    <!-- Mobile menu -->
+    <mat-menu #mobileMenu="matMenu" xPosition="before" class="features-menu">
+      @for (group of featureGroups; track group.title) {
+        <span class="features-menu-label">{{ group.title }}</span>
+        @for (f of group.links; track f.route) {
+          <a mat-menu-item [routerLink]="f.route" routerLinkActive="active">
+            <span class="feature-icon"><mat-icon [fontIcon]="f.icon" /></span>
+            <span class="feature-text">
+              <strong>{{ f.label }}</strong>
+              <small>{{ f.text }}</small>
+            </span>
+          </a>
+        }
+      }
+      <span class="features-menu-label" i18n>Solutions</span>
+      @for (f of solutions; track f.route) {
+        <a mat-menu-item [routerLink]="f.route" routerLinkActive="active">
+          <span class="feature-icon"><mat-icon [fontIcon]="f.icon" /></span>
+          <span class="feature-text">
+            <strong>{{ f.label }}</strong>
+            <small>{{ f.text }}</small>
+          </span>
+        </a>
+      }
+      <span class="features-menu-label" i18n>Why SOFICloud</span>
+      @for (f of whyLinks; track f.label) {
+        <a mat-menu-item [routerLink]="f.route" [fragment]="f.fragment">
+          <span class="feature-icon"><mat-icon [fontIcon]="f.icon" /></span>
+          <span class="feature-text">
+            <strong>{{ f.label }}</strong>
+            <small>{{ f.text }}</small>
+          </span>
+        </a>
+      }
+      <mat-divider />
+      @for (link of otherLinks; track link.label) {
+        <a mat-menu-item [routerLink]="link.route" [fragment]="link.fragment">{{ link.label }}</a>
+      }
+      <a mat-menu-item [href]="whatsapp" target="_blank" rel="noopener" i18n>
+        <mat-icon fontIcon="bi-whatsapp" /> Contact Us
+      </a>
+    </mat-menu>
+  </div>
+</mat-toolbar>

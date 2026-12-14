@@ -1,0 +1,36 @@
+.difference {
+  background: var(--dark);
+  color: #fff;
+  .section-desc { color: #d4e2ef; }
+}
+
+.difference-card {
+  height: 100%;
+  padding: 30px;
+  border-color: rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .055);
+  border-radius: 14px;
+  color: #fff;
+  transition: .3s;
+
+  &:hover {
+    background: rgba(255, 255, 255, .10);
+    transform: translateY(-5px);
+  }
+
+  .icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 12px;
+    background: rgba(32, 201, 151, .15);
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 22px;
+  }
+
+  h4 { font-size: 19px; font-weight: 700; margin-bottom: 13px; }
+  p { color: #d4e2ef; font-size: 14px; line-height: 1.8; margin: 0; }
+}

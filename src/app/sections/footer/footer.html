@@ -1,0 +1,59 @@
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" routerLink="/" aria-label="Home" i18n-aria-label>
+          <img src="images/inforsys-white.png" alt="Inforsys" width="161" height="36">
+        </a>
+        <address class="about">
+          <strong>PT Inforsys Indonesia</strong>
+          <p><mat-icon fontIcon="bi-geo-alt" />
+            <span>Orchard Park Blok C No.18<br>Batam, Kepulauan Riau 29464, Indonesia</span></p>
+          <p><mat-icon fontIcon="bi-envelope" /> <a href="mailto:hello@inforsys.co.id">hello&#64;inforsys.co.id</a></p>
+          <p><mat-icon fontIcon="bi-telephone" /> <a href="tel:+627784160250">+62 778 416 0250</a></p>
+          <p><mat-icon fontIcon="bi-whatsapp" /> <a [href]="whatsapp" target="_blank" rel="noopener">+62 811 7774 744</a></p>
+          <p><mat-icon fontIcon="bi-clock" /> <ng-container i18n="Office hours">8:00 AM - 5:00 PM</ng-container></p>
+        </address>
+        <a class="pse-link" href="https://pse.komdigi.go.id/pse" target="_blank" rel="noopener"
+          title="Registered electronic system provider (PSE) at Komdigi" i18n-title>
+          <img class="pse" src="images/pse-terdaftar.webp" width="70" height="72" loading="lazy"
+            alt="Terdaftar di Kominfo: registered electronic system provider (PSE)" i18n-alt>
+        </a>
+      </div>
+
+      <div>
+        <h6 i18n>Explore</h6>
+        @for (link of links; track link.label) {
+          <p><a [routerLink]="link.route" [fragment]="link.fragment">{{ link.label }}</a></p>
+        }
+      </div>
+
+      <div>
+        <h6 i18n>Features</h6>
+        @for (f of features; track f.route) {
+          <p><a [routerLink]="f.route">{{ f.label }}</a></p>
+        }
+      </div>
+
+      <div>
+        <h6 i18n>Solutions</h6>
+        @for (f of solutions; track f.route) {
+          <p><a [routerLink]="f.route">{{ f.label }}</a></p>
+        }
+      </div>
+
+      <div>
+        <h6 i18n>Resources</h6>
+        @for (r of resources; track r.route) {
+          <p><a [routerLink]="r.route">{{ r.label }}</a></p>
+        }
+      </div>
+    </div>
+
+    <mat-divider />
+
+    <p class="bottom" i18n>
+      &copy; {{ year }} {{ company }}. All Rights Reserved. | SOFICloud
+    </p>
+  </div>
+</footer>

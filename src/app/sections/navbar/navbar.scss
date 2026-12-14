@@ -1,0 +1,79 @@
+:host {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+}
+
+.navbar {
+  height: var(--nav-height);
+  padding: 0;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(23, 105, 176, .06);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+
+  img {
+    height: 36px;
+    width: auto;
+  }
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  // Same box as the Contact Us button: 38px tall, 8px corners.
+  a[mat-button],
+  .features-trigger {
+    --mat-button-text-container-height: 38px;
+    --mat-button-text-container-shape: 8px;
+    --mat-button-text-horizontal-padding: 14px;
+    --mat-button-text-state-layer-color: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    transition: background-color .15s, color .15s;
+    &:hover, &.active, &[aria-expanded='true'] {
+      color: var(--primary);
+      background: var(--tint);
+    }
+  }
+
+  .chevron {
+    font-size: 11px;
+    transition: transform .2s;
+    &.open { transform: rotate(180deg); }
+  }
+
+  .contact {
+    margin-left: 16px;
+    --mat-button-filled-container-height: 38px;
+    --mat-button-filled-horizontal-padding: 20px;
+  }
+}
+
+.lang-mobile { display: none; }
+
+.menu-toggle {
+  display: none;
+  color: var(--dark);
+  font-size: 24px;
+}
+
+@media (max-width: 991px) {
+  .links { display: none; }
+  .lang-mobile { display: flex; margin-left: auto; }
+  .menu-toggle { display: inline-flex; }
+}

@@ -1,0 +1,16 @@
+<button mat-button class="trigger" [matMenuTriggerFor]="menu"
+  aria-label="Select language" i18n-aria-label="Language menu button">
+  <span class="flag" aria-hidden="true">{{ current.flag }}</span>
+  <span class="label">{{ current.label }}</span>
+  <mat-icon class="caret" iconPositionEnd fontIcon="bi-chevron-down" />
+</button>
+<mat-menu #menu="matMenu" xPosition="before" class="language-menu">
+  @for (l of languages; track l.code) {
+    <button mat-menu-item type="button" class="language-item" [attr.lang]="l.tag"
+      [class.active]="l === current" [attr.aria-current]="l === current ? 'true' : null" (click)="select(l)">
+      <span class="flag" aria-hidden="true">{{ l.flag }}</span>
+      <span class="name">{{ l.label }}</span>
+      @if (l === current) { <span class="check bi bi-check2" aria-hidden="true"></span> }
+    </button>
+  }
+</mat-menu>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SOFICloud | Integrated Cloud ERP Software for Indonesia</title>
+  <meta name="description" content="SOFICloud is an integrated cloud ERP from PT Inforsys Indonesia: finance, procurement, sales, inventory, manufacturing and project costing in one dedicated system.">
+  <meta name="theme-color" content="#0d47a1">
+  <meta name="format-detection" content="telephone=no">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Until a non-English language has loaded (src/main.ts), hide the server's English render. */
+    html.lang-loading app-root { visibility: hidden; }
+  </style>
+  <script>
+    /*
+     * One URL for every language (as on inforsys-angular). When the language is already
+     * known (picked in the menu, or this visit's country language), a non-English page is
+     * shown only once main.ts has loaded it; the timeout is a safety net.
+     * Keep the keys in sync with src/app/core/languages.ts.
+     */
+    (function () {
+      var lang = null;
+      try { lang = localStorage.getItem('soficloud_lang') || sessionStorage.getItem('soficloud_lang_country'); } catch (e) {}
+      if (['id', 'zh', 'ko', 'ja'].indexOf(lang) < 0) return;
+      var root = document.documentElement;
+      root.classList.add('lang-loading');
+      root.lang = lang === 'zh' ? 'zh-Hans' : lang;
+      setTimeout(function () { root.classList.remove('lang-loading'); }, 5000);
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

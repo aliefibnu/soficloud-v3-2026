@@ -1,0 +1,34 @@
+:host { display: contents; }
+
+
+.trigger {
+  margin-left: 6px;
+  --mat-button-text-horizontal-padding: 10px;
+  --mat-button-text-label-text-weight: 600;
+  // Same box as the Contact Us button: 38px tall, 8px corners.
+  --mat-button-text-container-height: 38px;
+  --mat-button-text-container-shape: 8px;
+  --mat-button-text-state-layer-color: transparent;
+  color: var(--dark);
+  transition: background-color .15s, color .15s;
+  &:hover, &[aria-expanded='true'] {
+    color: var(--primary);
+    background: var(--tint);
+  }
+
+  .flag { font-size: 16px; line-height: 1; }
+  .label { margin: 0 2px 0 7px; font-size: 14px; }
+  .caret { width: 12px; height: 12px; font-size: 12px; margin: 0 0 0 2px; opacity: .7; }
+}
+
+.language-item {
+  .flag {
+    display: inline-block;
+    width: 26px;
+    font-size: 17px;
+    line-height: 1;
+  }
+  .name { color: var(--dark); }
+  .check { margin-left: 14px; color: var(--primary); font-size: 16px; }
+  &.active { background: var(--tint); }
+}

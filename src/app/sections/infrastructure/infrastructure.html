@@ -1,0 +1,68 @@
+<section class="bg-light" id="infrastructure">
+  <div class="container">
+    <div class="section-head narrow center-block text-center">
+      <span class="section-label" i18n>DEDICATED CLOUD ARCHITECTURE</span>
+      <h2 class="section-title" i18n>
+        Cloud Technology.<br>
+        Independent Customer Resources.
+      </h2>
+      <p class="section-desc" i18n>
+        Every organization operates within its own dedicated SOFICloud
+        environment. This architecture provides greater infrastructure
+        independence and flexibility for enterprise requirements.
+      </p>
+    </div>
+
+    <div class="grid" style="--cols-md: 3">
+      @for (item of architecture; track item.title) {
+        <mat-card class="soft-card text-center">
+          <mat-icon class="card-icon" [fontIcon]="item.icon" />
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.text }}</p>
+        </mat-card>
+      }
+    </div>
+
+    <!-- CUSTOM MODULE -->
+    <mat-card appearance="outlined" class="custom-module" id="custom-module">
+      <div class="split" style="--split: 5fr 7fr">
+        <div>
+          <span class="badge" i18n><mat-icon fontIcon="bi-puzzle" /> CUSTOM MODULE</span>
+          <h3 class="title" i18n>Built Around Your Specific Business Needs.</h3>
+          <p class="desc" i18n>
+            Every company has business processes that standard software cannot
+            fully cover. Because each customer runs on a dedicated application
+            and database, SOFICloud can be extended with custom modules
+            developed specifically for your organization, without affecting
+            any other customer.
+          </p>
+          <a mat-flat-button [href]="requestLink" i18n>
+            Request a Custom Module <mat-icon iconPositionEnd fontIcon="bi-arrow-right" />
+          </a>
+        </div>
+
+        <div class="grid sm" style="--cols-sm: 2">
+          @for (item of customModules; track item.title) {
+            <div class="item">
+              <mat-icon [fontIcon]="item.icon" />
+              <div>
+                <h5>{{ item.title }}</h5>
+                <p>{{ item.text }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </mat-card>
+
+    <div class="text-center">
+      <mat-card class="note">
+        <strong i18n>
+          <mat-icon fontIcon="bi-info-circle" class="note-icon" />
+          One Customer. One Dedicated Environment.
+        </strong>
+        <p i18n>Customer application and database resources remain separate from other customer environments.</p>
+      </mat-card>
+    </div>
+  </div>
+</section>

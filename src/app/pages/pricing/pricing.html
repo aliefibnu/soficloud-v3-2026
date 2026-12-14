@@ -1,0 +1,60 @@
+<section class="hero">
+  <div class="container split" style="--split: 5fr 7fr">
+    <div>
+      <span class="hero-label" i18n>SOFICLOUD PRICING</span>
+      <h1 i18n>
+        SOFICloud ERP
+        <span>Packages.</span>
+      </h1>
+      <p i18n>
+        One dedicated ERP environment for your company, priced to the modules,
+        users and implementation scope you need.
+      </p>
+    </div>
+
+    <mat-card class="price-card">
+      <div class="price-head">
+        <small i18n>Starting from</small>
+        <strong>{{ pricing.startingPrice }}</strong>
+        <span>{{ pricing.period }}</span>
+        <p>{{ pricing.note }}</p>
+        <a mat-flat-button [routerLink]="[]" fragment="contact" i18n>
+          Request a Quote <mat-icon iconPositionEnd fontIcon="bi-arrow-right" />
+        </a>
+      </div>
+
+      <div class="included">
+        <span class="included-title" i18n>Included in your package</span>
+        <dl>
+          @for (item of inclusions; track item.label) {
+            <div>
+              <dt><mat-icon [fontIcon]="item.icon" /> {{ item.label }}</dt>
+              <dd>{{ item.value }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </mat-card>
+  </div>
+</section>
+
+<section class="bg-light">
+  <div class="container">
+    <div class="section-head narrow center-block text-center">
+      <span class="section-label" i18n>YOUR QUOTE</span>
+      <h2 class="section-title" i18n>Priced to Fit Your Company.</h2>
+    </div>
+
+    <div class="grid" style="--cols-md: 3">
+      @for (f of factors; track f.title) {
+        <mat-card class="soft-card text-center">
+          <mat-icon class="card-icon" [fontIcon]="f.icon" />
+          <h4>{{ f.title }}</h4>
+          <p>{{ f.text }}</p>
+        </mat-card>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta />

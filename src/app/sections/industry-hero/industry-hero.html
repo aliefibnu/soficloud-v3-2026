@@ -1,0 +1,60 @@
+<section class="industry-hero" id="industries" aria-roledescription="carousel" i18n-aria-roledescription aria-label="SOFICloud ERP by industry" i18n-aria-label>
+  @for (s of slides; track s.key; let i = $index) {
+    <div
+      class="panel"
+      [attr.data-industry]="s.key"
+      [hidden]="i !== active()"
+      role="tabpanel"
+      [id]="'industry-' + s.key"
+      [attr.aria-labelledby]="'industry-tab-' + s.key"
+    >
+      <figure class="photo">
+        <img
+          [src]="s.image"
+          [alt]="s.alt"
+          [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+          [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+          decoding="async"
+        />
+      </figure>
+
+      <div class="container">
+        <div class="copy">
+          <span class="eyebrow">{{ s.eyebrow }}</span>
+          <h2>{{ s.title }}</h2>
+          <p>{{ s.text }}</p>
+          <a mat-flat-button [routerLink]="s.route" [fragment]="s.fragment" i18n>
+            Learn More <mat-icon iconPositionEnd fontIcon="bi-arrow-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="controls container">
+    <div class="tabs" role="tablist" aria-label="Choose an industry" i18n-aria-label>
+      @for (s of slides; track s.key; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          [id]="'industry-tab-' + s.key"
+          [attr.aria-selected]="i === active()"
+          [attr.aria-controls]="'industry-' + s.key"
+          [class.active]="i === active()"
+          (click)="select(i)"
+        >
+          {{ s.tab }}
+        </button>
+      }
+    </div>
+
+    <div class="arrows">
+      <button mat-icon-button type="button" aria-label="Previous industry" i18n-aria-label (click)="step(-1)">
+        <mat-icon fontIcon="bi-chevron-left" />
+      </button>
+      <button mat-icon-button type="button" aria-label="Next industry" i18n-aria-label (click)="step(1)">
+        <mat-icon fontIcon="bi-chevron-right" />
+      </button>
+    </div>
+  </div>
+</section>

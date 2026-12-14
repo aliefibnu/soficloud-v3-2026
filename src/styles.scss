@@ -1,0 +1,277 @@
+@use '@angular/material' as mat;
+@use 'bootstrap-icons/font/bootstrap-icons.css';
+
+/* ---------- Brand tokens ---------- */
+:root {
+  --primary: #1769b0;
+  --primary-dark: #125a9b;
+  --secondary: #3e8ad9;
+  --dark: #373746;
+  --muted: #687586;
+  --light: #f7fbff;
+  --tint: #eaf4fb;
+  --border: #d8e8f3;
+  --nav-height: 72px;
+}
+
+/* ---------- Angular Material theme (M3) ---------- */
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: (
+      plain-family: 'Inter, var(--cjk-fonts, sans-serif)',
+      brand-family: 'Inter, var(--cjk-fonts, sans-serif)',
+      bold-weight: 700,
+    ),
+    density: 0,
+  ));
+
+  // Pin Material's primary to the exact brand blue.
+  --mat-sys-primary: #1769b0;
+  --mat-sys-on-primary: #ffffff;
+
+  @include mat.button-overrides((
+    filled-container-shape: 8px,
+    outlined-container-shape: 8px,
+    protected-container-shape: 8px,
+    filled-container-height: 48px,
+    outlined-container-height: 48px,
+    protected-container-height: 48px,
+    filled-horizontal-padding: 26px,
+    outlined-horizontal-padding: 26px,
+    protected-horizontal-padding: 26px,
+    filled-label-text-weight: 600,
+    outlined-label-text-weight: 600,
+    protected-label-text-weight: 700,
+    outlined-outline-color: #c9dff1,
+  ));
+
+  @include mat.card-overrides((
+    elevated-container-color: #ffffff,
+    outlined-container-color: #ffffff,
+    outlined-outline-color: var(--border),
+  ));
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, var(--cjk-fonts, sans-serif);
+  color: var(--dark);
+  background: #fff;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4, h5, h6 { margin: 0 0 .5rem; }
+p { margin: 0 0 1rem; }
+
+/* Bootstrap Icons inside <mat-icon>: let font-size drive the box. */
+mat-icon.bi {
+  width: auto;
+  height: auto;
+  font-size: inherit;
+  line-height: 1;
+  overflow: visible;
+  &::before { vertical-align: 0; }
+}
+
+/* ---------- Layout utilities (replaces Bootstrap grid) ---------- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 95px 0;
+}
+
+/* Anchor targets (sections, cards…) stop below the fixed navbar. */
+[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+}
+.grid.sm { gap: 16px; }
+
+@media (min-width: 576px) { .grid { --cols: var(--cols-sm, var(--cols-xs, 1)); } }
+@media (min-width: 768px) { .grid { --cols: var(--cols-md, var(--cols-sm, var(--cols-xs, 1))); } }
+@media (min-width: 992px) { .grid { --cols: var(--cols-lg, var(--cols-md, var(--cols-sm, var(--cols-xs, 1)))); } }
+
+.split {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+@media (min-width: 992px) {
+  .split { grid-template-columns: var(--split, 1fr 1fr); }
+}
+
+.text-center { text-align: center; }
+.narrow { max-width: 780px; }
+.center-block { margin-left: auto; margin-right: auto; }
+
+/* ---------- Section headings ---------- */
+.section-label {
+  display: block;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.25;
+}
+
+.section-desc {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+  margin-top: 1rem;
+}
+
+.section-head { margin-bottom: 48px; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Bootstrap icon size inside Material buttons. */
+.mat-mdc-button-base mat-icon.bi { font-size: 16px; }
+
+@media (max-width: 991px) {
+  section { padding: 70px 0; }
+}
+
+/* ---------- Shared card used by Infrastructure & Benefits ---------- */
+.bg-light { background: var(--light); }
+
+.mat-mdc-card.soft-card {
+  height: 100%;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(23, 105, 176, .05);
+
+  .card-icon {
+    font-size: 35px;
+    color: var(--primary);
+    margin-bottom: 18px;
+  }
+  h4 { font-size: 19px; font-weight: 700; }
+  p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 0; }
+
+  &.compact { padding: 28px 24px; }
+}
+
+/* ---------- Navbar Features dropdown (rendered in the CDK overlay) ---------- */
+.mat-mdc-menu-panel.features-menu {
+  max-width: 360px;
+  min-width: 300px;
+  border-radius: 14px;
+  padding: 6px;
+
+  .features-menu-label {
+    display: block;
+    padding: 10px 14px 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .mat-mdc-menu-item {
+    border-radius: 10px;
+
+    &.active { background: var(--tint); }
+  }
+
+  // Feature entries: icon + title + one-line explanation.
+  .mat-mdc-menu-item:has(.feature-icon) {
+    min-height: 0;
+    padding: 10px 14px;
+
+    .mat-mdc-menu-item-text {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      white-space: normal;
+    }
+  }
+
+  .feature-icon {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--tint);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+
+    mat-icon { margin: 0; color: inherit; }
+  }
+
+  .feature-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    strong { font-size: 14px; font-weight: 700; color: var(--dark); }
+    small { font-size: 12px; line-height: 1.45; color: var(--muted); }
+  }
+
+  .mat-mdc-menu-item:hover .feature-icon {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  mat-divider { margin: 6px 0; }
+}
+
+/* Desktop Features dropdown: one column per group. */
+.mat-mdc-menu-panel.features-menu.features-menu-wide {
+  max-width: min(760px, calc(100vw - 32px));
+  width: 760px;
+  max-height: calc(100vh - var(--nav-height) - 24px);
+
+  .feature-groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 8px;
+  }
+}
+
+/* ---------- Chinese, Japanese and Korean ---------- */
+/* Inter has no CJK glyphs: fall back to each platform's CJK UI font, in the page's language. */
+:root:lang(ko) { --cjk-fonts: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }
+:root:lang(ja) { --cjk-fonts: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif; }
+:root:lang(zh) { --cjk-fonts: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+
+/* Tight negative tracking suits Latin display type, not CJK; keep Korean words whole when wrapping. */
+:lang(ko), :lang(ja), :lang(zh) {
+  h1, h2, h3, h4, .section-title { letter-spacing: 0 !important; }
+}
+:lang(ko) { word-break: keep-all; }
+:lang(ja) { line-break: strict; }

@@ -1,0 +1,65 @@
+footer {
+  background: #30303f;
+  color: #fff;
+  padding: 55px 0 25px;
+}
+
+.cols {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr 1fr;
+  > :first-child { grid-column: 1 / -1; }
+
+  @media (min-width: 992px) {
+    grid-template-columns: 4fr 2fr 2fr 2fr 3fr;
+    > :first-child { grid-column: auto; }
+  }
+}
+
+.brand {
+  display: inline-block;
+
+  img {
+    height: 36px;
+    width: auto;
+  }
+}
+
+h6 { font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+
+p, a {
+  color: #b7c5d3;
+  font-size: 13px;
+  line-height: 1.9;
+  text-decoration: none;
+  margin: 0;
+}
+a:hover { color: #fff; }
+.about {
+  margin-top: 16px;
+  font-style: normal;
+
+  strong { display: block; color: #fff; font-size: 14px; margin-bottom: 8px; }
+  p { display: flex; align-items: flex-start; margin-bottom: 4px; }
+  mat-icon { margin-top: 5px; }
+}
+mat-icon { margin-right: 8px; }
+
+.pse {
+  display: block;
+  margin-top: 18px;
+  height: auto;
+  padding: 5px;
+  border-radius: 8px;
+  background: #fff; /* the badge is transparent and dark blue */
+  transition: box-shadow .2s;
+}
+.pse-link { display: inline-block; }
+.pse-link:hover .pse { box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); }
+
+mat-divider {
+  margin-top: 40px;
+  --mat-divider-color: rgba(255, 255, 255, .16);
+}
+
+.bottom { text-align: center; padding-top: 20px; }

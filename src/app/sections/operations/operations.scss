@@ -1,0 +1,21 @@
+.item {
+  text-align: center;
+  padding: 25px 12px;
+
+  .icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 8px 25px rgba(23, 105, 176, .08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    margin: 0 auto 20px;
+  }
+
+  h5 { font-size: 15px; font-weight: 700; }
+  p { color: var(--muted); font-size: 12px; }
+}

@@ -1,0 +1,22 @@
+<section class="bg-light">
+  <div class="container">
+    <div class="section-head text-center">
+      <span class="section-label" i18n>CONNECTED BUSINESS OPERATIONS</span>
+      <h2 class="section-title" i18n>Bring Your Core Business Processes Together.</h2>
+      <p class="section-desc" i18n>
+        SOFICloud connects key operational areas so information can flow across
+        departments and support more coordinated business management.
+      </p>
+    </div>
+
+    <div class="grid sm" style="--cols-xs: 2; --cols-md: 3; --cols-lg: 6">
+      @for (item of items; track item.title) {
+        <div class="item">
+          <div class="icon"><mat-icon [fontIcon]="item.icon" /></div>
+          <h5>{{ item.title }}</h5>
+          <p>{{ item.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

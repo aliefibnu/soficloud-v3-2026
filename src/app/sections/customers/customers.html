@@ -1,0 +1,43 @@
+<section id="customers" class="customers bg-light" [class.paused]="paused()">
+  <div class="container">
+    <div class="section-head narrow center-block text-center">
+      <span class="section-label" i18n>OUR CUSTOMERS</span>
+      <h2 class="section-title" i18n>Trusted Across Industries.</h2>
+      <p class="section-desc" i18n>
+        SOFICloud supports the operations and finances of companies across manufacturing,
+        shipyards, construction, trading, logistics and services.
+      </p>
+    </div>
+  </div>
+
+  <div class="marquee" role="region" aria-label="Customer logos" i18n-aria-label>
+    @for (row of rows; track $index; let odd = $odd) {
+      <div class="row" [class.reverse]="odd">
+        <!-- the list is rendered twice so the loop is seamless; the copy is hidden from screen readers -->
+        @for (copy of [0, 1]; track copy) {
+          <ul class="track" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+            @for (c of row; track c.file) {
+              <li>
+                <img [src]="c.file" [alt]="copy === 0 ? c.name : ''" loading="lazy" decoding="async" />
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="container controls">
+    <a class="all" routerLink="/customers" i18n>
+      See all customers <mat-icon fontIcon="bi-arrow-right" />
+    </a>
+    <button type="button" class="pause" (click)="paused.set(!paused())" [attr.aria-pressed]="paused()">
+      <mat-icon [fontIcon]="paused() ? 'bi-play-fill' : 'bi-pause-fill'" />
+      @if (paused()) {
+        <ng-container i18n>Play logo animation</ng-container>
+      } @else {
+        <ng-container i18n>Pause logo animation</ng-container>
+      }
+    </button>
+  </div>
+</section>

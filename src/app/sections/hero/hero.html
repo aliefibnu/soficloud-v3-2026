@@ -1,0 +1,40 @@
+<section class="hero" id="about">
+  <div class="container split">
+    <div>
+      <span class="hero-label">INTEGRATED ENTERPRISE RESOURCE PLANNING</span>
+
+      <h1>
+        Your Business. One Integrated ERP.
+        <span>Your Own Dedicated Cloud.</span>
+      </h1>
+
+      <p>
+        SOFICloud is an integrated Enterprise Resource Planning platform that
+        manages your complete business processes, from finance and accounting
+        to procurement, inventory, sales and human resources. Powered by dedicated
+        cloud infrastructure, SOFICloud combines the flexibility of cloud
+        technology with greater control over your company's data and access.
+      </p>
+
+      <div class="btn-row">
+        <a mat-flat-button href="#contact">
+          Discover SOFICloud <mat-icon iconPositionEnd fontIcon="bi-arrow-right" />
+        </a>
+        <a mat-stroked-button href="#infrastructure">Explore Features</a>
+      </div>
+
+      <div class="hero-stat">
+        @for (stat of stats; track stat.value) {
+          <div>
+            <strong>{{ stat.value }}</strong>
+            <small>{{ stat.label }}</small>
+          </div>
+        }
+      </div>
+    </div>
+
+    <img class="hero-image"
+         src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85"
+         alt="Modern corporate workplace">
+  </div>
+</section>

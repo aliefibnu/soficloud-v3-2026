@@ -1,0 +1,27 @@
+.cta {
+  background: linear-gradient(120deg, var(--primary-dark), var(--secondary));
+  color: #fff;
+  text-align: center;
+
+  .section-label { color: #fff; }
+
+  h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+  }
+
+  p {
+    color: #d8eafa;
+    max-width: 650px;
+    margin: 20px auto 30px;
+    line-height: 1.9;
+  }
+}
+
+.btn-white {
+  --mat-button-protected-container-color: #fff;
+  --mat-button-protected-label-text-color: var(--primary);
+  --mat-button-protected-state-layer-color: var(--primary);
+
+  &:hover { --mat-button-protected-container-color: var(--tint); }
+}

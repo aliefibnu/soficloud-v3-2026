@@ -1,0 +1,38 @@
+<section class="hero">
+  <div class="container">
+    <span class="hero-label" i18n>OUR CUSTOMERS</span>
+    <h1 i18n>Companies That Run <span>on SOFICloud.</span></h1>
+    <p i18n>
+      Manufacturers, shipyards, construction firms, distributors, logistics providers, schools and
+      service companies use SOFICloud to run their operations and finances.
+    </p>
+  </div>
+</section>
+
+<section class="list">
+  <div class="container">
+    <div class="toolbar">
+      <label class="search">
+        <mat-icon fontIcon="bi-search" />
+        <input type="search" placeholder="Filter by name" i18n-placeholder aria-label="Filter customers by name" i18n-aria-label autocomplete="off"
+          [value]="query()" (input)="query.set($any($event.target).value)" />
+      </label>
+      <p class="count" aria-live="polite" i18n>
+        Showing {{ shown().length // i18n(ph="shown") }} of {{ all.length // i18n(ph="total") }} customers
+      </p>
+    </div>
+
+    <ul class="grid">
+      @for (c of shown(); track c.file) {
+        <li>
+          <div class="logo"><img [src]="c.file" alt="" loading="lazy" decoding="async" /></div>
+          <span class="name">{{ c.name }}</span>
+        </li>
+      } @empty {
+        <li class="empty" i18n>No customer matches “{{ query() }}”.</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta />

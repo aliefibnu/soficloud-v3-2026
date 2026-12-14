@@ -1,0 +1,39 @@
+<section id="why-soficloud">
+  <div class="container">
+    <div class="section-head narrow center-block text-center">
+      <span class="section-label" i18n>WHY SOFICLOUD</span>
+      <h2 class="section-title" i18n>Why Companies Choose <span class="accent">SOFICloud.</span></h2>
+      <p class="section-desc" i18n>A mature, integrated ERP, ready to support your business growth.</p>
+    </div>
+
+    <figure class="team">
+      <img
+        src="images/why-soficloud/team-review.webp"
+        width="1920"
+        height="724"
+        alt="A cross-department team reviewing purchasing and production plans in a meeting room overlooking the factory floor."
+        i18n-alt
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="reasons">
+      @for (r of reasons; track r.title) {
+        <button type="button" class="reason" [attr.data-tone]="r.tone" aria-haspopup="dialog" (click)="open(r)">
+          <span class="icon"><mat-icon [fontIcon]="r.icon" /></span>
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.summary }}</p>
+          <span class="more" i18n>Read more <mat-icon fontIcon="bi-arrow-right" /></span>
+        </button>
+      }
+    </div>
+
+    <div class="actions">
+      <a mat-flat-button [routerLink]="[]" fragment="contact" i18n>
+        Discuss Your ERP Needs <mat-icon iconPositionEnd fontIcon="bi-arrow-right" />
+      </a>
+      <a mat-button routerLink="/about" i18n>Learn about SOFICloud</a>
+    </div>
+  </div>
+</section>

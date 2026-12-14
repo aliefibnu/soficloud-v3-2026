@@ -1,0 +1,211 @@
+<section class="dashboard-demo" id="demo-dashboard" aria-label="SOFICloud interactive demo" i18n-aria-label aria-describedby="dd-demo-hint">
+  <div class="dd-toolbar">
+    <div class="dd-brand">
+      <img src="images/soficloud.png" alt="SOFICloud" width="155" height="36" />
+      <span i18n>Enterprise Workspace</span>
+    </div>
+    <span class="dd-sample" i18n>Demo · Sample data</span>
+  </div>
+  <p class="dd-interactive-hint" id="dd-demo-hint" i18n>
+    <strong>Try this dashboard.</strong> Choose a module, click a figure card to open its detail, or pick a period on the chart.
+  </p>
+
+  <div class="dd-shell">
+    <nav class="dd-nav" aria-label="SOFICloud demo modules" i18n-aria-label>
+      @for (v of views; track v.key) {
+        <button type="button" [attr.aria-pressed]="v.key === activeKey()" aria-controls="dd-workspace" (click)="showModule(v)">
+          <span aria-hidden="true">{{ v.glyph }}</span>{{ v.label }}
+        </button>
+      }
+    </nav>
+
+    <div class="dd-main">
+      <div
+        #workspace
+        class="dd-scroll"
+        id="dd-workspace"
+        tabindex="0"
+        role="region"
+        aria-label="{{ view().title }}. Scroll to see more analysis." i18n-aria-label
+        (scroll)="updateJump()"
+        (keydown)="onKeydown($event)"
+      >
+        @let v = view();
+        @let open = drill();
+
+        <!-- Summary -->
+        <div [hidden]="!!open" [attr.data-view]="v.key">
+          <header class="dd-heading">
+            <h2>{{ v.title }}</h2>
+            <p>{{ v.description }}</p>
+          </header>
+
+          @if (v.metrics) {
+            <div class="dd-metrics">
+              @for (m of v.metrics; track m.label) {
+                <button class="dd-metric" type="button" aria-controls="dd-drill"
+                  [attr.aria-expanded]="open?.entry?.label === m.label"
+                  (click)="openDrill(m.label, m.detail, $event)">
+                  <span class="dd-metric-label">{{ m.label }}</span>
+                  <strong class="dd-metric-value">{{ valueOf(m.label) }}</strong>
+                  <small>{{ m.detail }}</small>
+                  <span class="dd-drill-link" i18n>View detail</span>
+                </button>
+              }
+            </div>
+          }
+
+          @if (v.chart) {
+            <app-demo-chart [config]="v.chart" />
+          }
+
+          @if (v.stages) {
+            <ol class="dd-project-flow" aria-label="Project and billing status" i18n-aria-label>
+              @for (s of v.stages; track s.label) {
+                <li>
+                  <button type="button" class="dd-stage-button" aria-controls="dd-drill"
+                    [attr.aria-expanded]="open?.entry?.label === s.label"
+                    (click)="openDrill(s.label, s.description, $event)">
+                    <span>{{ s.label }}</span>
+                    <strong>{{ valueOf(s.label) }}</strong>
+                    <span class="dd-sr">{{ s.description }}</span>
+                  </button>
+                </li>
+              }
+            </ol>
+          }
+
+          <!-- Related analysis (the jump button scrolls to the first of these) -->
+          @if (v.charts) {
+            <div class="dd-chart-grid" data-analysis>
+              @for (c of v.charts; track c.title) {
+                <app-demo-chart [config]="c" />
+              }
+            </div>
+          }
+
+          @if (v.finance) {
+            <section class="dd-panel" [attr.data-analysis]="v.charts ? null : ''">
+              <div class="dd-section-head">
+                <div><h3 i18n>Financial Position</h3><p>{{ balanceSheetNote }}</p></div>
+              </div>
+              <div class="dd-accounts">
+                @for (g of position; track g.label) {
+                  <div>
+                    <h4>{{ g.label }}</h4>
+                    <button class="dd-account-button" type="button" aria-controls="dd-drill"
+                      [attr.aria-expanded]="open?.entry?.label === g.totalLabel"
+                      (click)="openDrill(g.totalLabel, balanceSheetNote, $event)">
+                      <strong>{{ g.amount }}</strong><span class="dd-drill-link" i18n>View detail</span>
+                    </button>
+                    <dl>
+                      @for (a of g.accounts; track a[0]) {
+                        <div><dt>{{ a[0] }}</dt><dd>{{ a[1] }}</dd></div>
+                      }
+                    </dl>
+                  </div>
+                }
+              </div>
+            </section>
+            <app-demo-chart [config]="incomeChart" />
+          }
+
+          @for (t of v.tables; track t.title; let first = $first) {
+            <section class="dd-panel" [attr.data-analysis]="first && !v.charts && !v.finance ? '' : null">
+              <div class="dd-section-head">
+                <div>
+                  <h3>{{ t.title }}</h3>
+                  <p>{{ t.description ?? tableHint }}</p>
+                </div>
+                @if (t.searchable) {
+                  <label class="dd-table-filter">
+                    <span i18n>Search accounts</span>
+                    <input type="search" placeholder="Account code or name" i18n-placeholder [value]="query()" (input)="query.set($any($event.target).value)" />
+                  </label>
+                }
+              </div>
+              <div class="dd-table-wrap" tabindex="0" [attr.aria-label]="t.title">
+                <table class="dd-table">
+                  <thead>
+                    <tr>@for (col of t.columns; track col) { <th scope="col">{{ col }}</th> }</tr>
+                  </thead>
+                  <tbody>
+                    @for (row of t.rows; track row[0]; let i = $index) {
+                      <tr [hidden]="t.searchable && !matches(row)">
+                        <th scope="row">
+                          @if (t.notes) {
+                            <details><summary>{{ row[0] }}</summary><p>{{ t.notes[i] }}</p></details>
+                          } @else {
+                            {{ row[0] }}
+                          }
+                        </th>
+                        @for (cell of row.slice(1); track $index) { <td>{{ cell }}</td> }
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              @if (t.searchable && noMatches(t.rows)) {
+                <p class="dd-filter-status" role="status" i18n>No accounts found.</p>
+              }
+            </section>
+          }
+        </div>
+
+        <!-- Drill-down -->
+        @if (open) {
+          <section id="dd-drill" class="dd-drill" aria-labelledby="dd-drill-title" aria-describedby="dd-drill-description">
+            <header class="dd-drill-header">
+              <div>
+                <p class="dd-drill-kicker" i18n>Dashboard detail · Sample data</p>
+                <h2 id="dd-drill-title">{{ open.entry.label }}</h2>
+                <p id="dd-drill-description">{{ open.description }}</p>
+              </div>
+              <button #drillBack type="button" class="dd-drill-back" (click)="closeDrill()" i18n>Back to summary</button>
+            </header>
+            <div class="dd-drill-body">
+              <div class="dd-drill-total"><span i18n>Card total</span><strong>{{ open.entry.total }}</strong></div>
+              <div class="dd-drill-table" tabindex="0" role="region" aria-label="Dashboard detail table" i18n-aria-label>
+                <table class="dd-table" aria-labelledby="dd-drill-title">
+                  <thead>
+                    <tr>@for (col of open.entry.columns; track col) { <th scope="col">{{ col }}</th> }</tr>
+                  </thead>
+                  <tbody>
+                    @for (row of open.entry.rows; track row[0]) {
+                      <tr>
+                        <th scope="row">{{ row[0] }}</th>
+                        @for (cell of row.slice(1); track $index) { <td>{{ cell }}</td> }
+                      </tr>
+                    }
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row">@if (open.entry.footer.length) {<ng-container i18n="Table footer row label">Total</ng-container>} @else {<ng-container i18n="Table footer row label: number of rows">Rows</ng-container>}</th>
+                      @if (open.entry.footer.length) {
+                        @for (f of open.entry.footer; track $index) { <td>{{ f ?? '—' }}</td> }
+                      } @else {
+                        <td [attr.colspan]="open.entry.columns.length - 1">{{ open.entry.total }}</td>
+                      }
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </section>
+        }
+      </div>
+
+      <div class="dd-footer" [hidden]="!canScroll()">
+        <span i18n>Scroll the panel to see more analysis</span>
+        <button type="button" class="dd-jump" aria-controls="dd-workspace" (click)="jump()">
+          @if (atAnalysis()) {
+            <ng-container i18n>Back to summary</ng-container>
+          } @else {
+            <ng-container i18n>See more analysis</ng-container>
+          }
+        </button>
+      </div>
+      <span class="dd-sr" role="status">{{ status() }}</span>
+    </div>
+  </div>
+</section>

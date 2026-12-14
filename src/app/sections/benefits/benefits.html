@@ -1,0 +1,29 @@
+<section class="bg-light" id="dedicated-cloud">
+  <div class="container split">
+    <div>
+      <span class="section-label" i18n>DEDICATED CLOUD ERP</span>
+      <h2 class="section-title" i18n>Integrated ERP. Dedicated Customer Environment.</h2>
+      <p class="section-desc" i18n>
+        Traditional on-premises ERP systems require organizations to manage
+        their own hardware, infrastructure, maintenance, and upgrades.
+        Conventional shared SaaS platforms may not provide the environment
+        separation or customization some require.
+      </p>
+      <p class="section-desc" i18n>
+        SOFICloud offers an alternative: dedicated cloud resources for each
+        customer, combined with configurable access policies and integrated
+        business management.
+      </p>
+    </div>
+
+    <div class="grid sm" style="--cols-xs: 2">
+      @for (item of items; track item.title) {
+        <mat-card class="soft-card compact">
+          <mat-icon class="card-icon" [fontIcon]="item.icon" />
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.text }}</p>
+        </mat-card>
+      }
+    </div>
+  </div>
+</section>

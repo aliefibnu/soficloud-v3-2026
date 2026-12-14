@@ -1,0 +1,31 @@
+<section id="access">
+  <div class="container">
+    <div class="section-head narrow">
+      <span class="section-label" i18n>FLEXIBLE ACCESS MANAGEMENT</span>
+      <h2 class="section-title" i18n>Cloud Convenience with Controlled Business Access.</h2>
+      <p class="section-desc" i18n>
+        Not every organization wants unrestricted access to its ERP system from
+        everywhere. SOFICloud can be configured with location-based access
+        policies, allowing organizations to define where authorized users can
+        access the system.
+      </p>
+    </div>
+
+    <div class="grid" style="--cols-md: 3">
+      @for (loc of locations; track loc.title) {
+        <mat-card class="location-card">
+          <img mat-card-image [src]="loc.image" [alt]="loc.alt" loading="lazy">
+          <mat-card-content>
+            <h4><mat-icon [fontIcon]="loc.icon" /> {{ loc.title }}</h4>
+            <p>{{ loc.text }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <p class="footnote" i18n>
+      Location restrictions can be configured using supported network and
+      access-control policies, such as approved IP addresses or VPN connections.
+    </p>
+  </div>
+</section>

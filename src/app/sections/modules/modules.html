@@ -1,0 +1,27 @@
+<section id="modules">
+  <div class="container">
+    <div class="section-head text-center">
+      <span class="section-label" i18n>INTEGRATED ERP MODULES</span>
+      <h2 class="section-title" i18n>One ERP Platform for Your Business.</h2>
+      <p class="section-desc" i18n>
+        Connect essential business functions with configurable modules designed
+        around your organization's operations and requirements.
+      </p>
+    </div>
+
+    <div class="grid" style="--cols-md: 2; --cols-lg: 4">
+      @for (item of items; track item.title) {
+        <mat-card appearance="outlined" class="module-card">
+          <mat-icon [fontIcon]="item.icon" />
+          <h5>{{ item.title }}</h5>
+          <p>{{ item.text }}</p>
+          @if (item.link) {
+            <a class="learn-more" [routerLink]="item.link" [fragment]="item.fragment" i18n>
+              Learn more <mat-icon fontIcon="bi-arrow-right" />
+            </a>
+          }
+        </mat-card>
+      }
+    </div>
+  </div>
+</section>

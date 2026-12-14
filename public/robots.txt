@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soficloud.com/sitemap.xml

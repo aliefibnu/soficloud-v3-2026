@@ -1,0 +1,98 @@
+@let c = config();
+<div class="dd-section-head">
+  <div>
+    <h3>{{ c.title }}</h3>
+    <p>{{ subtitle() }}</p>
+  </div>
+  <div class="dd-controls" role="group" aria-label="{{ c.title }} view" i18n-aria-label="Chart view controls">
+    @if (c.previous) {
+      <button type="button" class="dd-compare" [attr.aria-pressed]="withPrevious()" (click)="withPrevious.set(!withPrevious())" i18n>
+        Compare last year
+      </button>
+    }
+    @for (m of modes(); track m[0]) {
+      <button type="button" [attr.aria-pressed]="mode() === m[0]" (click)="mode.set(m[0])">{{ m[1] }}</button>
+    }
+  </div>
+</div>
+
+<div class="dd-legend">
+  @for (s of series(); track s.name) {
+    <span><i class="dd-swatch" [class.dd-swatch--target]="s.role === 'target'" [style.--series]="s.color"></i>{{ s.name }}</span>
+  }
+</div>
+
+<div class="dd-chart-body">
+  <div class="dd-scale" aria-hidden="true">
+    @for (s of scale(); track $index) { <span>{{ s }}</span> }
+  </div>
+  <div>
+    <div class="dd-plot">
+      <svg [attr.viewBox]="'0 0 ' + W + ' 180'" preserveAspectRatio="none" aria-hidden="true">
+        @for (row of gridRows; track row) {
+          <path [attr.d]="'M0 ' + row + 'H' + W" stroke="#dce5ef" vector-effect="non-scaling-stroke" />
+        }
+        @for (b of bars(); track $index) {
+          <rect [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="2" [attr.fill]="b.color" opacity=".88" />
+        }
+        @for (l of lines(); track $index) {
+          @if (l.area) {
+            <polygon [attr.points]="l.area" [attr.fill]="l.color" opacity=".18" />
+          }
+          <polyline [attr.points]="l.points" fill="none" [attr.stroke]="l.color" stroke-width="2.5"
+            vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"
+            [attr.stroke-dasharray]="l.dashed ? '5 4' : null" />
+          @for (d of l.dots; track $index) {
+            <circle [attr.cx]="d.cx" [attr.cy]="d.cy" r="3" fill="#fff" [attr.stroke]="l.color" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+          }
+        }
+        @for (t of targets(); track $index) {
+          <path [attr.d]="'M0 ' + t.y + 'H' + W" fill="none" [attr.stroke]="t.color" stroke-width="1.75"
+            vector-effect="non-scaling-stroke" stroke-dasharray="5 4" />
+        }
+      </svg>
+      <div class="dd-point-labels" aria-hidden="true">
+        @for (p of pointLabels(); track $index) {
+          <span [style.left.%]="p.left" [style.top.%]="p.top">{{ p.text }}</span>
+        }
+      </div>
+      <div class="dd-hit-area" role="group" aria-label="Choose a period for {{ c.title }}" i18n-aria-label>
+        @for (d of c.dates; track d[1]; let i = $index) {
+          <button type="button" [attr.aria-label]="d[1]" [attr.aria-pressed]="i === selected()" (click)="selected.set(i)"></button>
+        }
+      </div>
+    </div>
+    <div class="dd-ticks" aria-hidden="true">
+      @for (d of c.dates; track d[1]) { <span>{{ d[0] }}</span> }
+    </div>
+  </div>
+</div>
+
+<div class="dd-chart-readout" aria-live="polite">
+  <strong>{{ readout().label }}</strong>
+  @for (v of readout().values; track v.name) {
+    <span>{{ v.name }} <strong>{{ v.value }}</strong></span>
+  }
+</div>
+
+<details class="dd-chart-data">
+  <summary i18n>View data table</summary>
+  <div class="dd-table-wrap" tabindex="0" aria-label="{{ c.title }} table" i18n-aria-label>
+    <table class="dd-table">
+      <thead>
+        <tr>
+          <th scope="col" i18n>Period</th>
+          @for (s of series(); track s.name) { <th scope="col">{{ s.name }}</th> }
+        </tr>
+      </thead>
+      <tbody>
+        @for (d of c.dates; track d[1]; let i = $index) {
+          <tr>
+            <th scope="row">{{ d[1] }}</th>
+            @for (s of series(); track s.name) { <td>{{ fmt(s.values[i]) }}</td> }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</details>

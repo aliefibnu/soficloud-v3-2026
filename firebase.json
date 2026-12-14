@@ -1,0 +1,29 @@
+{
+  "hosting": {
+    "public": "dist/soficloud/browser",
+    "predeploy": [
+      "npm run build",
+      "cp dist/soficloud/browser/index.csr.html dist/soficloud/browser/404.html"
+    ],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "index.csr.html"],
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "**/*.@(js|css)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      },
+      {
+        "source": "**/*.@(png|jpg|jpeg|webp|svg|gif|ico|mp4|webm|woff2)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      },
+      {
+        "source": "/i18n/**",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ]
+  }
+}

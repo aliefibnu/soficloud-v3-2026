@@ -1,0 +1,26 @@
+<section class="difference">
+  <div class="container">
+    <div class="section-head narrow">
+      <span class="section-label" i18n>A DIFFERENT ERP APPROACH</span>
+      <h2 class="section-title" i18n>
+        Not Traditional Shared SaaS.<br>
+        Your Own Dedicated Environment.
+      </h2>
+      <p class="section-desc" i18n>
+        Unlike conventional multi-tenant SaaS platforms where multiple customers
+        share a common application environment, SOFICloud provides dedicated
+        application and database resources for each customer.
+      </p>
+    </div>
+
+    <div class="grid" style="--cols-md: 2; --cols-lg: 4">
+      @for (item of items; track item.title) {
+        <mat-card appearance="outlined" class="difference-card">
+          <div class="icon"><mat-icon [fontIcon]="item.icon" /></div>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.text }}</p>
+        </mat-card>
+      }
+    </div>
+  </div>
+</section>

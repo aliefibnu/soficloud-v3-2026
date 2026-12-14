@@ -1,0 +1,199 @@
+<section class="hero">
+  <div class="container split">
+    <div>
+      <span class="hero-label">{{ content().hero.label }}</span>
+
+      <h1>
+        {{ content().hero.title }}
+        <span>{{ content().hero.titleAccent }}</span>
+      </h1>
+
+      <p>{{ content().hero.description }}</p>
+
+      <div class="btn-row">
+        <a mat-flat-button [routerLink]="[]" fragment="contact" i18n>
+          Talk to Our Team <mat-icon iconPositionEnd fontIcon="bi-arrow-right" />
+        </a>
+        <a mat-stroked-button [routerLink]="[]" [fragment]="exploreTarget()">{{ content().hero.exploreLabel ?? exploreFallback }}</a>
+      </div>
+    </div>
+
+    <mat-card class="flow" [attr.aria-label]="content().flow.title">
+      <span class="flow-title">{{ content().flow.title }}</span>
+      <ol>
+        @for (step of content().flow.steps; track $index; let i = $index) {
+          <li>
+            <span class="step-icon"><mat-icon [fontIcon]="step.icon" /></span>
+            <div>
+              @if (content().flow.numbered !== false) {
+                <small i18n>Step {{ i + 1 }}</small>
+              }
+              <strong>{{ step.title }}</strong>
+              <p>{{ step.text }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </mat-card>
+  </div>
+</section>
+
+@if (content().highlights; as highlights) {
+  <section class="bg-light" id="features">
+    <div class="container">
+      <div class="section-head narrow center-block text-center">
+        <span class="section-label" i18n>KEY CAPABILITIES</span>
+        <h2 class="section-title">{{ highlights.title }}</h2>
+      </div>
+
+      <div class="grid" style="--cols-md: 3">
+        @for (item of highlights.items; track $index) {
+          <mat-card class="soft-card highlight">
+            <img [src]="item.image" alt="{{ item.title }} screen in SOFICloud" i18n-alt loading="lazy">
+            <mat-icon class="card-icon" [fontIcon]="item.icon" />
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.text }}</p>
+          </mat-card>
+        }
+      </div>
+    </div>
+  </section>
+} @else if (related().length && content().related?.position !== 'bottom') {
+  <section class="bg-light" id="features">
+    <div class="container">
+      <div class="section-head narrow center-block text-center">
+        <span class="section-label" i18n>SOFICLOUD FEATURES</span>
+        <h2 class="section-title">{{ content().related?.title }}</h2>
+      </div>
+
+      <div class="grid" style="--cols-sm: 2; --cols-lg: 3">
+        @for (f of related(); track f.route) {
+          <a class="related-card" [routerLink]="f.route">
+            <span class="related-icon"><mat-icon [fontIcon]="f.icon" /></span>
+            <span>
+              <strong>{{ f.label }}</strong>
+              <small>{{ f.text }}</small>
+            </span>
+            <mat-icon class="related-arrow" fontIcon="bi-arrow-right" />
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+@for (d of details(); track d.id; let odd = $odd) {
+  <section class="detail" [class.bg-light]="odd" [id]="d.id">
+    <div class="container split" [class.reverse]="odd" style="--split: 1fr 1fr">
+      <div class="visual">
+        @if (d.image) {
+          <img [src]="d.image" alt="{{ d.label }} screen in SOFICloud" i18n-alt loading="lazy">
+        } @else {
+          <div class="icon-panel"><mat-icon [fontIcon]="d.icon ?? 'bi-box'" /></div>
+        }
+        @if (d.example; as ex) {
+          <div class="example">
+            <span class="example-title">{{ ex.title }}</span>
+            @if (ex.subject) {
+              <strong class="example-subject">{{ ex.subject }}</strong>
+            }
+            @if (ex.metrics?.length) {
+              <dl class="example-metrics">
+                @for (m of ex.metrics; track $index) {
+                  <div><dt>{{ m.label }}</dt><dd>{{ m.value }}</dd></div>
+                }
+              </dl>
+            }
+            @if (ex.steps?.length) {
+              <div class="example-steps">
+                @for (st of ex.steps; track $index) {
+                  <span>{{ st }}</span>
+                }
+              </div>
+            }
+            @if (ex.note) {
+              <p class="example-note">{{ ex.note }}</p>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <span class="section-label">{{ d.label }}</span>
+        <h2 class="section-title">
+          {{ d.titleParts[0] }}<span class="accent">{{ d.titleParts[1] }}</span>{{ d.titleParts[2] }}
+        </h2>
+        @if (d.intro) {
+          <p class="section-desc">{{ d.intro }}</p>
+        }
+        @for (pt of d.points; track $index) {
+          <div class="point">
+            <mat-icon fontIcon="bi-check-circle-fill" />
+            <div>
+              <h5>{{ pt.title }}</h5>
+              <p>{{ pt.text }}</p>
+            </div>
+          </div>
+        }
+        @if (d.list?.length) {
+          <ul class="checklist">
+            @for (item of d.list; track $index) {
+              <li>
+                <mat-icon fontIcon="bi-check2" />
+                <span><strong>{{ item.title }}</strong> {{ item.text }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+@if (content().keyFeatures; as kf) {
+  <section class="bg-light" id="key-features">
+    <div class="container">
+      <div class="section-head narrow center-block text-center">
+        <span class="section-label">{{ kf.label }}</span>
+        <h2 class="section-title">{{ kf.title }}</h2>
+      </div>
+
+      <div class="grid sm" style="--cols-sm: 2; --cols-lg: 4">
+        @for (item of kf.items; track $index; let i = $index) {
+          <div class="key-feature">
+            <img [src]="item.image" alt="" loading="lazy">
+            <small>{{ (i + 1).toString().padStart(2, '0') }}</small>
+            <h5>{{ item.title }}</h5>
+            <p>{{ item.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+@if (related().length && content().related?.position === 'bottom') {
+  <section id="connected">
+    <div class="container">
+      <div class="section-head narrow center-block text-center">
+        <span class="section-label" i18n>SOFICLOUD FEATURES</span>
+        <h2 class="section-title">{{ content().related?.title }}</h2>
+      </div>
+
+      <div class="grid" style="--cols-sm: 2; --cols-lg: 3">
+        @for (f of related(); track f.route) {
+          <a class="related-card" [routerLink]="f.route">
+            <span class="related-icon"><mat-icon [fontIcon]="f.icon" /></span>
+            <span>
+              <strong>{{ f.label }}</strong>
+              <small>{{ f.text }}</small>
+            </span>
+            <mat-icon class="related-arrow" fontIcon="bi-arrow-right" />
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<app-cta />

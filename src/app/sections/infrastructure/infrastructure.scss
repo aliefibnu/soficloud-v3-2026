@@ -1,0 +1,67 @@
+.custom-module {
+  margin-top: 48px;
+  padding: 40px;
+  border-color: #d6e8f5;
+  border-left: 5px solid var(--primary);
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(23, 105, 176, .05);
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: var(--tint);
+    color: var(--primary);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+  }
+
+  .title {
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.3;
+  }
+
+  .desc {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 15px 0 25px;
+  }
+
+  .item {
+    display: flex;
+    gap: 14px;
+    height: 100%;
+    padding: 18px;
+    background: var(--light);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: .3s;
+
+    &:hover { border-color: var(--primary); background: #fff; }
+
+    > mat-icon { font-size: 24px; color: var(--primary); line-height: 1.2; }
+    h5 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+    p { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin: 0; }
+  }
+}
+
+.note {
+  display: inline-block;
+  margin-top: 48px;
+  padding: 24px;
+  border-radius: 16px;
+
+  .note-icon { color: var(--primary); margin-right: 8px; }
+  p { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+}
+
+@media (max-width: 575px) {
+  .custom-module { padding: 25px 20px; }
+}

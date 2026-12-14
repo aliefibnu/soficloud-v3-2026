@@ -1,0 +1,23 @@
+<section class="erp-overview" id="erp-overview" aria-labelledby="erp-overview-title">
+  <div class="container intro">
+    <span class="section-label" i18n>SOFICLOUD ENTERPRISE RESOURCE PLANNING</span>
+    <h1 id="erp-overview-title" i18n>Integrated ERP for Businesses That <span>Keep Growing.</span></h1>
+    <div class="actions">
+      <a mat-stroked-button routerLink="/about" i18n>Discover SOFICloud</a>
+      <a mat-flat-button [href]="whatsapp" target="_blank" rel="noopener" i18n>
+        <mat-icon fontIcon="bi-whatsapp" /> Contact Us
+      </a>
+      <button mat-stroked-button type="button" (click)="openVideo()" i18n>
+        <mat-icon fontIcon="bi-play-fill" /> Watch Video
+      </button>
+    </div>
+  </div>
+
+  <div class="demo-wrap">
+    @defer (on viewport; prefetch on idle) {
+      <app-dashboard-demo />
+    } @placeholder {
+      <div class="demo-placeholder"></div>
+    }
+  </div>
+</section>
