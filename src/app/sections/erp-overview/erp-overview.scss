@@ -31,12 +31,12 @@
   mat-icon { font-size: 16px; }
 }
 
-/* the demo is wider than the text container, like v75 .container-wide */
+/* Aligned with .container inner width (1200px - 40px = 1160px) and scaled proportionally (0.8657x). */
 .demo-wrap {
-  width: min(1340px, 100% - 40px);
+  width: min(1160px, 100% - 40px);
   margin: clamp(40px, 5vw, 64px) auto 0;
   /* Fixed so the deferred dashboard does not shift the page when it replaces the placeholder. */
-  height: calc(clamp(540px, 47vw, 655px) + 170px);
+  height: calc(clamp(468px, 40.7vw, 567px) + 147px);
 
   @media (max-width: 900px) { height: 860px; }
   @media (max-width: 600px) { height: 900px; }
@@ -45,6 +45,6 @@
 .demo-placeholder {
   height: 100%;
   border: 1px solid #bdcfe8;
-  border-radius: clamp(16px, 2vw, 26px);
+  border-radius: clamp(14px, 1.75vw, 22px);
   background: linear-gradient(140deg, #e5f0ff 0%, #f9fcff 52%, #eef4ff 100%);
 }
