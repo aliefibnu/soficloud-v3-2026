@@ -18,17 +18,36 @@
 
   .flag { font-size: 16px; line-height: 1; }
   .label { margin: 0 2px 0 7px; font-size: 14px; }
-  .caret { width: 12px; height: 12px; font-size: 12px; margin: 0 0 0 2px; opacity: .7; }
+  .caret {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    font-size: 12px;
+    line-height: 1;
+    margin: 0 0 0 2px;
+    opacity: .7;
+  }
 }
 
 .language-item {
   .flag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 26px;
     font-size: 17px;
     line-height: 1;
   }
   .name { color: var(--dark); }
-  .check { margin-left: 14px; color: var(--primary); font-size: 16px; }
+  .check {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    padding-left: 14px;
+    color: var(--primary);
+    font-size: 16px;
+  }
   &.active { background: var(--tint); }
 }
