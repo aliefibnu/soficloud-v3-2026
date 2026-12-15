@@ -1,6 +1,14 @@
 :host { display: contents; }
 
 
+.flag-svg {
+  display: block;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .1);
+}
+
 .trigger {
   margin-left: 6px;
   --mat-button-text-horizontal-padding: 10px;
@@ -16,7 +24,12 @@
     background: var(--tint);
   }
 
-  .flag { font-size: 16px; line-height: 1; }
+  .flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
   .label { margin: 0 2px 0 7px; font-size: 14px; }
   .caret {
     display: inline-flex;
@@ -36,9 +49,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    font-size: 17px;
-    line-height: 1;
+    flex: none;
+    margin-right: 10px;
   }
   .name { color: var(--dark); }
   .check {

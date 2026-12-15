@@ -1,4 +1,5 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -11,7 +12,7 @@ import { APP_LANGUAGE, LANGUAGES, LANGUAGE_STORAGE_KEY, Language } from '../../c
  */
 @Component({
   selector: 'app-language-menu',
-  imports: [MatButtonModule, MatIconModule, MatMenuModule],
+  imports: [NgTemplateOutlet, MatButtonModule, MatIconModule, MatMenuModule],
   templateUrl: './language-menu.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './language-menu.scss',

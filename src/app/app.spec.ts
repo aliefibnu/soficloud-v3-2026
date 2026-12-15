@@ -268,13 +268,15 @@ describe('App', () => {
     expect(langIndex).toBe(contactIndex - 1);
 
     const trigger = nav.querySelector<HTMLButtonElement>('app-language-menu button')!;
-    expect(trigger.textContent).toContain('🇺🇸');
+    expect(trigger.querySelector('.flag')?.getAttribute('data-flag')).toBe('en');
+    expect(trigger.querySelector('.flag svg')).toBeTruthy();
     expect(trigger.textContent).toContain('English');
     trigger.click();
     await fixture.whenStable();
     const items = [...root.querySelectorAll<HTMLButtonElement>('.language-menu button.language-item')];
     expect(items.map((b) => b.querySelector('.name')!.textContent)).toEqual(['English', 'Bahasa', '中文', '한국어', '日本語']);
-    expect(items.map((b) => b.querySelector('.flag')!.textContent)).toEqual(['🇺🇸', '🇮🇩', '🇨🇳', '🇰🇷', '🇯🇵']);
+    expect(items.map((b) => b.querySelector('.flag')!.getAttribute('data-flag'))).toEqual(['en', 'id', 'zh', 'ko', 'ja']);
+    expect(items.every((b) => b.querySelector('.flag svg') !== null)).toBe(true);
     expect(items[0].getAttribute('aria-current')).toBe('true');
 
     // same URL for every language: picking one saves it and reloads the page

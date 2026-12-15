@@ -1,6 +1,8 @@
 <button mat-button class="trigger" [matMenuTriggerFor]="menu"
   aria-label="Select language" i18n-aria-label="Language menu button">
-  <span class="flag" aria-hidden="true">{{ current.flag }}</span>
+  <span class="flag" [attr.data-flag]="current.code" aria-hidden="true">
+    <ng-container *ngTemplateOutlet="flagSvg; context: { $implicit: current.code }" />
+  </span>
   <span class="label">{{ current.label }}</span>
   <mat-icon class="caret" iconPositionEnd fontIcon="bi-chevron-down" />
 </button>
@@ -8,9 +10,81 @@
   @for (l of languages; track l.code) {
     <button mat-menu-item type="button" class="language-item" [attr.lang]="l.tag"
       [class.active]="l === current" [attr.aria-current]="l === current ? 'true' : null" (click)="select(l)">
-      <span class="flag" aria-hidden="true">{{ l.flag }}</span>
+      <span class="flag" [attr.data-flag]="l.code" aria-hidden="true">
+        <ng-container *ngTemplateOutlet="flagSvg; context: { $implicit: l.code }" />
+      </span>
       <span class="name">{{ l.label }}</span>
       @if (l === current) { <span class="check bi bi-check2" aria-hidden="true"></span> }
     </button>
   }
 </mat-menu>
+
+<ng-template #flagSvg let-code>
+  @switch (code) {
+    @case ('en') {
+      <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#fff" />
+        <path fill="#b22234" d="M0 0h24v1.23H0zM0 2.46h24v1.23H0zM0 4.92h24v1.23H0zM0 7.38h24v1.23H0zM0 9.85h24v1.23H0zM0 12.31h24v1.23H0zM0 14.77h24v1.23H0z" />
+        <rect width="10.5" height="8.62" fill="#3c3b6e" />
+        <g fill="#fff">
+          <circle cx="1.75" cy="1.8" r=".52" /><circle cx="4.08" cy="1.8" r=".52" /><circle cx="6.42" cy="1.8" r=".52" /><circle cx="8.75" cy="1.8" r=".52" />
+          <circle cx="2.9" cy="4.3" r=".52" /><circle cx="5.25" cy="4.3" r=".52" /><circle cx="7.6" cy="4.3" r=".52" />
+          <circle cx="1.75" cy="6.8" r=".52" /><circle cx="4.08" cy="6.8" r=".52" /><circle cx="6.42" cy="6.8" r=".52" /><circle cx="8.75" cy="6.8" r=".52" />
+        </g>
+      </svg>
+    }
+    @case ('id') {
+      <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="8" fill="#ce1126" />
+        <rect y="8" width="24" height="8" fill="#fff" />
+      </svg>
+    }
+    @case ('zh') {
+      <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#de2910" />
+        <polygon fill="#ffde00" points="4.2,2.1 4.78,3.88 6.65,3.88 5.14,4.98 5.71,6.76 4.2,5.66 2.69,6.76 3.26,4.98 1.75,3.88 3.62,3.88" />
+        <polygon fill="#ffde00" points="8.2,1.2 8.42,1.88 9.13,1.88 8.56,2.3 8.77,2.98 8.2,2.56 7.63,2.98 7.84,2.3 7.27,1.88 7.98,1.88" />
+        <polygon fill="#ffde00" points="9.6,2.8 9.82,3.48 10.53,3.48 9.96,3.9 10.17,4.58 9.6,4.16 9.03,4.58 9.24,3.9 8.67,3.48 9.38,3.48" />
+        <polygon fill="#ffde00" points="9.6,5.1 9.82,5.78 10.53,5.78 9.96,6.2 10.17,6.88 9.6,6.46 9.03,6.88 9.24,6.2 8.67,5.78 9.38,5.78" />
+        <polygon fill="#ffde00" points="8.2,6.7 8.42,7.38 9.13,7.38 8.56,7.8 8.77,8.48 8.2,8.06 7.63,8.48 7.84,7.8 7.27,7.38 7.98,7.38" />
+      </svg>
+    }
+    @case ('ko') {
+      <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#fff" />
+        <g transform="rotate(-33.7 12 8)">
+          <path fill="#cd2e3a" d="M8.4 8a3.6 3.6 0 0 1 7.2 0 1.8 1.8 0 0 1-3.6 0 1.8 1.8 0 0 0-3.6 0Z" />
+          <path fill="#0047a0" d="M15.6 8a3.6 3.6 0 0 1-7.2 0 1.8 1.8 0 0 1 3.6 0 1.8 1.8 0 0 0 3.6 0Z" />
+        </g>
+        <g stroke="#000" stroke-width=".75">
+          <g transform="rotate(-56.3 5.5 3.6)">
+            <line x1="3.3" y1="2.4" x2="7.7" y2="2.4" />
+            <line x1="3.3" y1="3.6" x2="7.7" y2="3.6" />
+            <line x1="3.3" y1="4.8" x2="7.7" y2="4.8" />
+          </g>
+          <g transform="rotate(56.3 18.5 3.6)">
+            <line x1="16.3" y1="2.4" x2="18.2" y2="2.4" /><line x1="18.8" y1="2.4" x2="20.7" y2="2.4" />
+            <line x1="16.3" y1="3.6" x2="20.7" y2="3.6" />
+            <line x1="16.3" y1="4.8" x2="18.2" y2="4.8" /><line x1="18.8" y1="4.8" x2="20.7" y2="4.8" />
+          </g>
+          <g transform="rotate(56.3 5.5 12.4)">
+            <line x1="3.3" y1="11.2" x2="7.7" y2="11.2" />
+            <line x1="3.3" y1="12.4" x2="5.2" y2="12.4" /><line x1="5.8" y1="12.4" x2="7.7" y2="12.4" />
+            <line x1="3.3" y1="13.6" x2="7.7" y2="13.6" />
+          </g>
+          <g transform="rotate(-56.3 18.5 12.4)">
+            <line x1="16.3" y1="11.2" x2="18.2" y2="11.2" /><line x1="18.8" y1="11.2" x2="20.7" y2="11.2" />
+            <line x1="16.3" y1="12.4" x2="18.2" y2="12.4" /><line x1="18.8" y1="12.4" x2="20.7" y2="12.4" />
+            <line x1="16.3" y1="13.6" x2="18.2" y2="13.6" /><line x1="18.8" y1="13.6" x2="20.7" y2="13.6" />
+          </g>
+        </g>
+      </svg>
+    }
+    @case ('ja') {
+      <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#fff" />
+        <circle cx="12" cy="8" r="4.6" fill="#bc002d" />
+      </svg>
+    }
+  }
+</ng-template>
