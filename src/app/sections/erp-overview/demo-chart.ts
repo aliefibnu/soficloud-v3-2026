@@ -1,17 +1,43 @@
-import { Component, computed, input, linkedSignal, signal } from '@angular/core';
-import { ChartConfig, ChartMode, ChartSeries, formatAmount, formatNumber } from '../../core/dashboard-demo';
+import {
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import {
+  ChartConfig,
+  ChartMode,
+  ChartSeries,
+  formatAmount,
+  formatNumber,
+} from '../../core/dashboard-demo';
 
 const W = 600;
 const BASE = 176;
 const GRID_ROWS = [4, 47, 90, 133, 176];
 
-interface Bar { x: number; y: number; w: number; h: number; color: string }
-interface Line { points: string; area: string | null; color: string; dashed: boolean; dots: { cx: number; cy: number }[] }
+interface Bar {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color: string;
+}
+interface Line {
+  points: string;
+  area: string | null;
+  color: string;
+  dashed: boolean;
+  dots: { cx: number; cy: number }[];
+}
 
 /** SVG chart ported from SOFICloud v75 dashboard-demo.js renderChart(). */
 @Component({
   selector: 'app-demo-chart',
   templateUrl: './demo-chart.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: { class: 'dd-panel dd-chart-panel', '[style.--chart-periods]': 'config().dates.length' },
 })
 export class DemoChart {
@@ -21,7 +47,10 @@ export class DemoChart {
   protected readonly gridRows = GRID_ROWS;
 
   protected readonly modes = computed<[ChartMode, string][]>(() => {
-    const modes: [ChartMode, string][] = [['line', $localize`Line`], ['bar', $localize`Bar`]];
+    const modes: [ChartMode, string][] = [
+      ['line', $localize`Line`],
+      ['bar', $localize`Bar`],
+    ];
     if (this.config().allowArea) modes.push(['area', $localize`Area detail`]);
     return modes;
   });
@@ -37,7 +66,9 @@ export class DemoChart {
 
   protected readonly subtitle = computed(() => {
     const c = this.config();
-    return this.withPrevious() && c.previousLabel ? `${c.subtitle} · ${c.previousLabel}` : c.subtitle;
+    return this.withPrevious() && c.previousLabel
+      ? `${c.subtitle} · ${c.previousLabel}`
+      : c.subtitle;
   });
 
   protected readonly scale = computed(() => {
@@ -46,11 +77,17 @@ export class DemoChart {
   });
 
   private readonly spacing = computed(() => W / this.config().dates.length);
-  private x(i: number) { return (i + 0.5) * this.spacing(); }
-  private y(v: number) { return BASE - (v * 172) / this.config().max; }
+  private x(i: number) {
+    return (i + 0.5) * this.spacing();
+  }
+  private y(v: number) {
+    return BASE - (v * 172) / this.config().max;
+  }
 
   protected readonly targets = computed(() =>
-    this.series().filter((s) => s.role === 'target').map((s) => ({ y: this.y(s.values[0]), color: s.color })),
+    this.series()
+      .filter((s) => s.role === 'target')
+      .map((s) => ({ y: this.y(s.values[0]), color: s.color })),
   );
 
   protected readonly bars = computed<Bar[]>(() => {
@@ -80,7 +117,8 @@ export class DemoChart {
         const last = s.values.length - 1;
         return {
           points: pts,
-          area: this.mode() === 'area' ? `${this.x(0)},${BASE} ${pts} ${this.x(last)},${BASE}` : null,
+          area:
+            this.mode() === 'area' ? `${this.x(0)},${BASE} ${pts} ${this.x(last)},${BASE}` : null,
           color: s.color,
           dashed: si >= primary,
           dots: s.values.map((v, i) => ({ cx: this.x(i), cy: this.y(v) })),
@@ -102,9 +140,14 @@ export class DemoChart {
     const i = this.selected();
     return {
       label: c.dates[i][1],
-      values: this.series().map((s) => ({ name: s.name, value: formatAmount(s.values[i], c.unit) })),
+      values: this.series().map((s) => ({
+        name: s.name,
+        value: formatAmount(s.values[i], c.unit),
+      })),
     };
   });
 
-  protected fmt(v: number) { return formatAmount(v, this.config().unit); }
+  protected fmt(v: number) {
+    return formatAmount(v, this.config().unit);
+  }
 }

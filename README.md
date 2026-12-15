@@ -1,7 +1,7 @@
-# SOFICloud — Angular 21
+# SOFICloud — Angular 22
 
 Landing page for SOFICloud ERP, converted from the static Bootstrap HTML to
-Angular 21 (standalone components, zoneless, signals-era control flow) with
+Angular 22 (standalone components, zoneless, signals-era control flow) with
 Angular Material 3 and Bootstrap Icons.
 
 ## Run
@@ -12,6 +12,19 @@ npm start          # http://localhost:4200
 npm run build      # production build -> dist/soficloud
 npm test           # Vitest unit tests
 ```
+
+## Deploy to Cloudflare Pages
+
+Configured via `wrangler.jsonc`, `.nvmrc`, and `public/_headers` (copied into the build output).
+`postbuild` automatically creates `dist/soficloud/browser/404.html` from `index.csr.html` so Cloudflare Pages serves unknown routes with HTTP 404.
+
+- **Git integration (push to deploy):**
+  - Build command: `npm run build`
+  - Build output directory: `dist/soficloud/browser`
+- **CLI deploy:**
+  ```bash
+  npm run deploy:cf
+  ```
 
 ## Structure
 

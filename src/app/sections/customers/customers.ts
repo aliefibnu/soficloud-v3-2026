@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { CUSTOMERS } from '../../core/customers';
@@ -8,6 +8,7 @@ import { CUSTOMERS } from '../../core/customers';
   selector: 'app-customers',
   imports: [MatIconModule, RouterLink],
   templateUrl: './customers.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './customers.scss',
 })
 export class Customers {

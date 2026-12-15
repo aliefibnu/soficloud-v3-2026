@@ -1,4 +1,4 @@
-import { Component, Injector, inject } from '@angular/core';
+import { Component, Injector, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,6 +10,7 @@ import { WHATSAPP_LINK } from '../../core/site-content';
   selector: 'app-erp-overview',
   imports: [RouterLink, MatButtonModule, MatIconModule, DashboardDemo],
   templateUrl: './erp-overview.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './erp-overview.scss',
 })
 export class ErpOverview {

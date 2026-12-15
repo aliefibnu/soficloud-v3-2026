@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { IndustryHero } from '../../sections/industry-hero/industry-hero';
 import { ErpOverview } from '../../sections/erp-overview/erp-overview';
 import { Difference } from '../../sections/difference/difference';
@@ -13,7 +13,20 @@ import { Cta } from '../../sections/cta/cta';
 
 @Component({
   selector: 'app-home',
-  imports: [IndustryHero, ErpOverview, Difference, Infrastructure, Access, Operations, Modules, Benefits, WhySoficloud, Customers, Cta],
+  imports: [
+    IndustryHero,
+    ErpOverview,
+    Difference,
+    Infrastructure,
+    Access,
+    Operations,
+    Modules,
+    Benefits,
+    WhySoficloud,
+    Customers,
+    Cta,
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-industry-hero />
     <app-erp-overview />

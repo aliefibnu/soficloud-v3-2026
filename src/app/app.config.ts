@@ -16,7 +16,11 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { routes } from './app.routes';
 import { SeoTitleStrategy } from './core/seo';
 import { APP_LANGUAGE, Language } from './core/languages';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import {
+  provideClientHydration,
+  withEventReplay,
+  withNoIncrementalHydration,
+} from '@angular/platform-browser';
 
 /** Providers for every language, on the server and in the browser. */
 const sharedProviders = [
@@ -45,7 +49,10 @@ const sharedProviders = [
 
 /** English: the server render and the browser hydrate the same markup. */
 export const appConfig: ApplicationConfig = {
-  providers: [...sharedProviders, provideClientHydration(withEventReplay())],
+  providers: [
+    ...sharedProviders,
+    provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
+  ],
 };
 
 /**

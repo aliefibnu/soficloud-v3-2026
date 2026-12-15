@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -10,6 +10,7 @@ import { PRICING, PRICING_FACTORS, PRICING_INCLUSIONS } from '../../core/pricing
   selector: 'app-pricing',
   imports: [RouterLink, MatButtonModule, MatCardModule, MatIconModule, Cta],
   templateUrl: './pricing.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './pricing.scss',
 })
 export class Pricing {

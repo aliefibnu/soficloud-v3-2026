@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Cta } from '../../sections/cta/cta';
 import { CUSTOMERS } from '../../core/customers';
@@ -11,10 +11,13 @@ const sortKey = (name: string) => name.replace(/^PT\s+/i, '').toLowerCase();
   selector: 'app-customer-list',
   imports: [MatIconModule, Cta],
   templateUrl: './customer-list.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './customer-list.scss',
 })
 export class CustomerList {
-  protected readonly all = [...CUSTOMERS].sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)));
+  protected readonly all = [...CUSTOMERS].sort((a, b) =>
+    sortKey(a.name).localeCompare(sortKey(b.name)),
+  );
   protected readonly query = signal('');
   protected readonly shown = computed(() => {
     const q = this.query().trim().toLowerCase();

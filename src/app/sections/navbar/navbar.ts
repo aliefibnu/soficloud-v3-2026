@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -8,15 +8,28 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { LanguageMenu } from '../language-menu/language-menu';
-import { FEATURE_GROUPS, NAV_LINKS, SOLUTION_LINKS, WHATSAPP_LINK, WHY_LINKS } from '../../core/site-content';
+import {
+  FEATURE_GROUPS,
+  NAV_LINKS,
+  SOLUTION_LINKS,
+  WHATSAPP_LINK,
+  WHY_LINKS,
+} from '../../core/site-content';
 
 @Component({
   selector: 'app-navbar',
   imports: [
-    RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule,
-    MatDividerModule, MatIconModule, MatMenuModule, LanguageMenu,
+    RouterLink,
+    RouterLinkActive,
+    MatToolbarModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatMenuModule,
+    LanguageMenu,
   ],
   templateUrl: './navbar.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.scss',
 })
 export class Navbar {
@@ -24,7 +37,9 @@ export class Navbar {
 
   /** Home-page section links kept out of the header (they stay in the footer's Explore column). */
   private static readonly HIDDEN = ['/about', '/customers', 'modules', 'infrastructure', 'access'];
-  protected readonly otherLinks = NAV_LINKS.filter((l) => !Navbar.HIDDEN.includes(l.fragment ?? l.route));
+  protected readonly otherLinks = NAV_LINKS.filter(
+    (l) => !Navbar.HIDDEN.includes(l.fragment ?? l.route),
+  );
   protected readonly featureGroups = FEATURE_GROUPS;
   protected readonly solutions = SOLUTION_LINKS;
   protected readonly whyLinks = WHY_LINKS;

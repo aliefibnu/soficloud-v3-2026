@@ -1,9 +1,21 @@
 import {
-  Component, ElementRef, ViewEncapsulation, afterRenderEffect, computed, signal, viewChild,
+  Component,
+  ElementRef,
+  ViewEncapsulation,
+  afterRenderEffect,
+  computed,
+  signal,
+  viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { DemoChart } from './demo-chart';
 import {
-  DEMO_DRILLS, DEMO_VIEWS, DemoView, DrillEntry, FINANCE_POSITION, INCOME_CHART,
+  DEMO_DRILLS,
+  DEMO_VIEWS,
+  DemoView,
+  DrillEntry,
+  FINANCE_POSITION,
+  INCOME_CHART,
 } from '../../core/dashboard-demo';
 
 interface OpenDrill {
@@ -20,6 +32,7 @@ interface OpenDrill {
   templateUrl: './dashboard-demo.html',
   styleUrl: './dashboard-demo.scss',
   // Shared by the nested chart component; every selector is prefixed with dd- / .dashboard-demo.
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class DashboardDemo {
@@ -31,7 +44,9 @@ export class DashboardDemo {
   protected readonly tableHint = $localize`Click a document or account to see its detail.`;
 
   protected readonly activeKey = signal('dashboard');
-  protected readonly view = computed<DemoView>(() => this.views.find((v) => v.key === this.activeKey())!);
+  protected readonly view = computed<DemoView>(() =>
+    this.views.find((v) => v.key === this.activeKey())!,
+  );
   protected readonly drill = signal<OpenDrill | null>(null);
   protected readonly query = signal('');
   protected readonly status = signal('');
@@ -77,7 +92,12 @@ export class DashboardDemo {
     const entry = this.drills.get(label);
     if (!entry) return;
     const ws = this.workspace().nativeElement;
-    this.drill.set({ entry, description, trigger: event.currentTarget as HTMLElement, scroll: ws.scrollTop });
+    this.drill.set({
+      entry,
+      description,
+      trigger: event.currentTarget as HTMLElement,
+      scroll: ws.scrollTop,
+    });
     ws.scrollTop = 0;
     queueMicrotask(() => this.drillBack()?.nativeElement.focus({ preventScroll: true }));
   }

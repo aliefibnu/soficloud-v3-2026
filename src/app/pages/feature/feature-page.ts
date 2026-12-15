@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -22,6 +22,7 @@ function splitTitle(d: FeatureDetail): [string, string, string] {
   selector: 'app-feature-page',
   imports: [RouterLink, MatButtonModule, MatCardModule, MatIconModule, Cta],
   templateUrl: './feature-page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './feature-page.scss',
 })
 export class FeaturePage {

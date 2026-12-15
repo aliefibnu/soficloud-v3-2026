@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -13,6 +13,7 @@ import { APP_LANGUAGE, LANGUAGES, LANGUAGE_STORAGE_KEY, Language } from '../../c
   selector: 'app-language-menu',
   imports: [MatButtonModule, MatIconModule, MatMenuModule],
   templateUrl: './language-menu.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './language-menu.scss',
 })
 export class LanguageMenu {

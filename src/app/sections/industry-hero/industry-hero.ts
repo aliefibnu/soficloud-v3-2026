@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,6 +11,7 @@ const AUTOPLAY_MS = 7000;
   imports: [RouterLink, MatButtonModule, MatIconModule],
   templateUrl: './industry-hero.html',
   styleUrl: './industry-hero.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     '(mouseenter)': 'paused.set(true)',
     '(mouseleave)': 'paused.set(false)',

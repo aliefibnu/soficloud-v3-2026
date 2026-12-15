@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { BENEFITS } from '../../core/site-content';
@@ -6,6 +6,7 @@ import { BENEFITS } from '../../core/site-content';
 @Component({
   selector: 'app-benefits',
   imports: [MatCardModule, MatIconModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './benefits.html',
 })
 export class Benefits {

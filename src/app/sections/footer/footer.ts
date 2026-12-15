@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import {
-  COMPANY, FEATURE_LINKS, NAV_LINKS, RESOURCE_LINKS, SOLUTION_LINKS,
+  COMPANY,
+  FEATURE_LINKS,
+  NAV_LINKS,
+  RESOURCE_LINKS,
+  SOLUTION_LINKS,
   WHATSAPP_LINK,
 } from '../../core/site-content';
 
@@ -11,6 +15,7 @@ import {
   selector: 'app-footer',
   imports: [RouterLink, MatDividerModule, MatIconModule],
   templateUrl: './footer.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './footer.scss',
 })
 export class Footer {

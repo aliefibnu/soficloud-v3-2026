@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { mailto } from '../../core/site-content';
@@ -7,6 +7,7 @@ import { mailto } from '../../core/site-content';
   selector: 'app-cta',
   imports: [MatButtonModule, MatIconModule],
   templateUrl: './cta.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './cta.scss',
 })
 export class Cta {
