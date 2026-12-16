@@ -25,13 +25,11 @@ interface OpenDrill {
   scroll: number;
 }
 
-/** Interactive ERP workspace demo, ported from SOFICloud v75 dashboard-demo.js. */
 @Component({
   selector: 'app-dashboard-demo',
   imports: [DemoChart],
   templateUrl: './dashboard-demo.html',
   styleUrl: './dashboard-demo.scss',
-  // Shared by the nested chart component; every selector is prefixed with dd- / .dashboard-demo.
   changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
@@ -51,7 +49,6 @@ export class DashboardDemo {
   protected readonly query = signal('');
   protected readonly status = signal('');
 
-  /** Whether the workspace is scrolled to the analysis part (controls the jump button). */
   protected readonly atAnalysis = signal(false);
   protected readonly canScroll = signal(false);
 
@@ -59,7 +56,6 @@ export class DashboardDemo {
   private readonly drillBack = viewChild<ElementRef<HTMLButtonElement>>('drillBack');
 
   constructor() {
-    // Re-measure after a module or drill change has rendered.
     afterRenderEffect(() => {
       this.activeKey();
       this.drill();
@@ -107,7 +103,6 @@ export class DashboardDemo {
     if (!open) return;
     this.drill.set(null);
     const ws = this.workspace().nativeElement;
-    // Restore the summary scroll position and focus once the summary is back.
     setTimeout(() => {
       ws.scrollTop = open.scroll;
       open.trigger.isConnected && open.trigger.focus({ preventScroll: true });

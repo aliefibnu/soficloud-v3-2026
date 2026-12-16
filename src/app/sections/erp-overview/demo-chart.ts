@@ -33,7 +33,6 @@ interface Line {
   dots: { cx: number; cy: number }[];
 }
 
-/** SVG chart ported from SOFICloud v75 dashboard-demo.js renderChart(). */
 @Component({
   selector: 'app-demo-chart',
   templateUrl: './demo-chart.html',

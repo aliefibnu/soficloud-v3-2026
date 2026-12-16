@@ -1,5 +1,3 @@
-/* Ported from SOFICloud v75 dashboard-demo.css. Global (ViewEncapsulation.None): every selector is dd-* scoped. */
-
 .dashboard-demo {
   --dd-blue: #1965bf;
   --dd-ink: #172e4e;
@@ -28,7 +26,6 @@
   background: linear-gradient(104deg, #195ca8, #246dbe 67%, #367ccc);
   padding: 12px 16px;
 }
-/* Logo in white, straight on the blue toolbar. */
 .dd-brand img { width: 112px; height: auto; display: block; filter: brightness(0) invert(1); opacity: .95; }
 .dd-brand span {
   border-inline-start: 1px solid #ffffff64;
@@ -473,7 +470,6 @@
 .dd-drill-table tfoot { position: sticky; inset-block-end: 0; background: #e6f3f6; font-weight: 750; }
 .dd-drill-table tfoot :is(th, td) { border-block: 1px solid #bdd8e4; }
 
-/* Site-wide `section { padding }` must not reach the demo's inner sections. */
 .dashboard-demo, .dd-drill { padding: 0; }
 app-demo-chart { display: block; }
 @media (max-width: 440px) {
@@ -481,11 +477,6 @@ app-demo-chart { display: block; }
   .dd-nav button span { display: none; }
 }
 
-/*
- * Fixed outer height: .demo-wrap (erp-overview.scss, loaded eagerly) sets the height,
- * and the scroll panel takes whatever is left. The deferred dashboard then replaces its
- * placeholder without shifting the page, which kept anchor links (/#about…) on target.
- */
 app-dashboard-demo { display: block; height: 100%; }
 .dashboard-demo { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
 .dd-shell { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }

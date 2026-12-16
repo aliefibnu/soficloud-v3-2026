@@ -5,11 +5,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { APP_LANGUAGE, LANGUAGES, LANGUAGE_STORAGE_KEY, Language } from '../../core/languages';
 
-/**
- * Language switcher, as on inforsys-angular: flag + name, same URL for every language.
- * Picking one saves it and reloads the page; src/main.ts loads that language's
- * translations before the app starts.
- */
 @Component({
   selector: 'app-language-menu',
   imports: [NgTemplateOutlet, MatButtonModule, MatIconModule, MatMenuModule],
@@ -26,7 +21,7 @@ export class LanguageMenu {
     try {
       localStorage.setItem(LANGUAGE_STORAGE_KEY, lang.code);
     } catch {
-      return; // storage blocked: the choice can't be kept across the reload
+      return;
     }
     location.reload();
   }

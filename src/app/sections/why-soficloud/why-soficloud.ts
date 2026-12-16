@@ -15,7 +15,6 @@ export class WhySoficloud {
   private readonly injector = inject(Injector);
   protected readonly reasons = WHY_REASONS;
 
-  /** The dialog code is loaded on first click, keeping MatDialog out of the initial bundle. */
   protected async open(reason: WhyReason): Promise<void> {
     const { openWhyReason } = await import('./why-reason-dialog');
     openWhyReason(this.injector, reason);

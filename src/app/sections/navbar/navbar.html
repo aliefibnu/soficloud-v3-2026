@@ -33,10 +33,8 @@
       <a mat-flat-button [href]="whatsapp" target="_blank" rel="noopener" class="contact" i18n>Contact Us</a>
     </nav>
 
-    <!-- On small screens the links collapse into the menu; the language button stays visible. -->
     <div class="lang-mobile"><app-language-menu /></div>
 
-    <!-- Features dropdown (desktop): one column per group -->
     <mat-menu #featuresMenu="matMenu" class="features-menu features-menu-wide">
       <div class="feature-groups">
         @for (group of featureGroups; track group.title) {
@@ -56,7 +54,6 @@
       </div>
     </mat-menu>
 
-    <!-- Solutions dropdown (desktop) -->
     <mat-menu #solutionsMenu="matMenu" class="features-menu">
       <span class="features-menu-label" i18n>Solutions by industry</span>
       @for (f of solutions; track f.route) {
@@ -70,7 +67,6 @@
       }
     </mat-menu>
 
-    <!-- Why SOFICloud dropdown (desktop) -->
     <mat-menu #whyMenu="matMenu" class="features-menu">
       @for (f of whyLinks; track f.label) {
         <a mat-menu-item [routerLink]="f.route" [fragment]="f.fragment">
@@ -88,7 +84,6 @@
       <mat-icon fontIcon="bi-list" />
     </button>
 
-    <!-- Mobile menu -->
     <mat-menu #mobileMenu="matMenu" xPosition="before" class="features-menu">
       @for (group of featureGroups; track group.title) {
         <span class="features-menu-label">{{ group.title }}</span>

@@ -3,7 +3,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { CUSTOMERS } from '../../core/customers';
 
-/** Running customer logo strip (two rows moving in opposite directions). */
 @Component({
   selector: 'app-customers',
   imports: [MatIconModule, RouterLink],

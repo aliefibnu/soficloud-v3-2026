@@ -3,7 +3,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
-/** Loaded on demand by ErpOverview, so MatDialog stays out of the initial bundle. */
 export function openBrandVideo(injector: Injector): void {
   injector.get(MatDialog).open(BrandVideoDialog, {
     width: '960px',

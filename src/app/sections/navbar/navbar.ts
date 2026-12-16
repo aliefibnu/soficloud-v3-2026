@@ -35,7 +35,6 @@ import {
 export class Navbar {
   private readonly router = inject(Router);
 
-  /** Home-page section links kept out of the header (they stay in the footer's Explore column). */
   private static readonly HIDDEN = ['/about', '/customers', 'modules', 'infrastructure', 'access'];
   protected readonly otherLinks = NAV_LINKS.filter(
     (l) => !Navbar.HIDDEN.includes(l.fragment ?? l.route),
@@ -53,7 +52,6 @@ export class Navbar {
     { initialValue: '' },
   );
 
-  /** Highlight the matching dropdown trigger while one of its pages is open. */
   protected readonly onFeaturePage = computed(() => this.url().startsWith('/features/'));
   protected readonly onSolutionPage = computed(() => this.url().startsWith('/solutions/'));
   protected readonly onWhyPage = computed(() => this.url().startsWith('/about'));

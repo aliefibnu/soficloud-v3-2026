@@ -13,7 +13,6 @@
   <div class="marquee" role="region" aria-label="Customer logos" i18n-aria-label>
     @for (row of rows; track $index; let odd = $odd) {
       <div class="row" [class.reverse]="odd">
-        <!-- the list is rendered twice so the loop is seamless; the copy is hidden from screen readers -->
         @for (copy of [0, 1]; track copy) {
           <ul class="track" [attr.aria-hidden]="copy === 1 ? 'true' : null">
             @for (c of row; track c.file) {

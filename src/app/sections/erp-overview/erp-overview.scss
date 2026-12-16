@@ -31,11 +31,9 @@
   mat-icon { font-size: 16px; }
 }
 
-/* Aligned with .container inner width (1200px - 40px = 1160px) and scaled proportionally (0.8657x). */
 .demo-wrap {
   width: min(1160px, 100% - 40px);
   margin: clamp(40px, 5vw, 64px) auto 0;
-  /* Fixed so the deferred dashboard does not shift the page when it replaces the placeholder. */
   height: calc(clamp(468px, 40.7vw, 567px) + 147px);
 
   @media (max-width: 900px) { height: 860px; }

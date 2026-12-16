@@ -33,7 +33,6 @@
         @let v = view();
         @let open = drill();
 
-        <!-- Summary -->
         <div [hidden]="!!open" [attr.data-view]="v.key">
           <header class="dd-heading">
             <h2>{{ v.title }}</h2>
@@ -75,7 +74,6 @@
             </ol>
           }
 
-          <!-- Related analysis (the jump button scrolls to the first of these) -->
           @if (v.charts) {
             <div class="dd-chart-grid" data-analysis>
               @for (c of v.charts; track c.title) {
@@ -152,7 +150,6 @@
           }
         </div>
 
-        <!-- Drill-down -->
         @if (open) {
           <section id="dd-drill" class="dd-drill" aria-labelledby="dd-drill-title" aria-describedby="dd-drill-description">
             <header class="dd-drill-header">

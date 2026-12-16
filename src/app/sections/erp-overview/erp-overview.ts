@@ -5,7 +5,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { DashboardDemo } from './dashboard-demo';
 import { WHATSAPP_LINK } from '../../core/site-content';
 
-/** v75 "#erp-overview": intro + interactive workspace demo. */
 @Component({
   selector: 'app-erp-overview',
   imports: [RouterLink, MatButtonModule, MatIconModule, DashboardDemo],

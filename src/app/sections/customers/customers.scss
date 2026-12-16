@@ -6,7 +6,6 @@
 .marquee {
   display: grid;
   gap: 18px;
-  /* fade the edges */
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
@@ -18,7 +17,6 @@
   &.reverse { animation-direction: reverse; animation-duration: 80s; }
 }
 
-/* pause on hover / focus, or with the button */
 .marquee:hover .row,
 .marquee:focus-within .row,
 .paused .row { animation-play-state: paused; }
@@ -102,7 +100,6 @@ img {
   mat-icon { font-size: 14px; width: auto; height: auto; }
 }
 
-/* No motion: show the logos as a static, wrapping grid. */
 @media (prefers-reduced-motion: reduce) {
   .marquee { mask-image: none; }
   .row { animation: none; width: auto; justify-content: center; }
