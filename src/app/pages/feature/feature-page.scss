@@ -308,3 +308,48 @@ h1 {
   h5 { font-size: 15px; font-weight: 700; margin: 4px 0 6px; }
   p { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0; }
 }
+
+/* ---------- Project & Cost detail illustrations: match #6 scale, distribute leftover space as a middle gap ---------- */
+@media (min-width: 992px) {
+  .detail:has(.visual img[src*='/project-costing/detail-']) {
+    .split { align-items: stretch; }
+
+    .visual {
+      justify-content: space-between;
+      gap: 20px;
+      height: 100%;
+
+      &:not(:has(.example)) { justify-content: center; }
+
+      img {
+        flex: none;
+        width: auto;
+        height: 270px;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
+    }
+
+    .example {
+      flex: none;
+      max-width: 540px;
+      padding: 16px 20px;
+
+      .example-title { margin-bottom: 8px; }
+      .example-subject { margin-bottom: 10px; }
+      .example-metrics {
+        grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+        margin-bottom: 10px;
+      }
+      .example-steps { margin-bottom: 10px; }
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .detail:has(.visual img[src*='/project-costing/detail-']) {
+    .visual { gap: 16px; }
+    .visual img { max-height: 260px; width: auto; max-width: 100%; }
+  }
+}

@@ -16,7 +16,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`One Control Center`,
     intro:
       $localize`Create a shared reference for every project. Identity, contract, work value, owner and status link operational transactions to cost control.`,
-    image: `${IMG}/feature-01.webp`,
+    image: `${IMG}/detail-01-project-master.svg`,
     points: [
       {
         title: $localize`Identity and Contract`,
@@ -49,7 +49,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`Keep the Baseline`,
     intro:
       $localize`The budget is the baseline for judging how much can still be spent. Budgets by category show where costs are going and which adjustments need review.`,
-    image: `${IMG}/feature-02.webp`,
+    image: `${IMG}/detail-02-project-budget.svg`,
     points: [
       {
         title: $localize`Cost Groups`,
@@ -84,7 +84,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`Against Its Targets`,
     intro:
       $localize`Physical progress shows how the work is going, alongside the financials. Activities, milestones, target dates and actuals show what is done and what needs attention.`,
-    image: `${IMG}/feature-03.webp`,
+    image: `${IMG}/detail-03-project-progress.svg`,
     points: [
       {
         title: $localize`Work Plan`,
@@ -117,7 +117,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`Project Reference`,
     intro:
       $localize`Part and material requirements are linked from purchase request to receipt, so the team can review procurement status and its effect on work readiness and cost commitments.`,
-    image: `${IMG}/feature-05.webp`,
+    image: `${IMG}/detail-04-project-procurement.svg`,
     points: [
       {
         title: $localize`Material Requirements`,
@@ -151,7 +151,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`Cost Exposure`,
     intro:
       $localize`Actual cost shows what has been spent. Outstanding commitments complete the picture with costs still tied up in POs, subcontracts or other commitments.`,
-    image: `${IMG}/feature-07.webp`,
+    image: `${IMG}/detail-05-project-cost.svg`,
     points: [
       {
         title: $localize`Open Commitments`,
@@ -184,7 +184,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`Project Results`,
     intro:
       $localize`Contract value, billing, collection and cost each tell a different story. The dashboard shows where a project stands without confusing physical progress, cash received and profit.`,
-    image: `${IMG}/feature-12.webp`,
+    image: `${IMG}/detail-06-project-billing.svg`,
     points: [
       {
         title: $localize`Billing and Collection`,
@@ -219,7 +219,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`Every Source Has a Project ID`,
     intro:
       $localize`Tracing documents shows where each cost came from, how it was allocated and which adjustments affected the project. Material already charged through an inventory issue is not charged again from the purchase invoice.`,
-    image: `${IMG}/feature-08.webp`,
+    image: `${IMG}/detail-07-cost-sources.webp`,
     points: [],
     list: [
       { title: $localize`Inventory Issue`, text: $localize`material issued to the project` },
