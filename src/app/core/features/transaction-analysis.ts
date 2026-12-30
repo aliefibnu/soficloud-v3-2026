@@ -40,7 +40,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`Financial Statement`,
     intro:
       $localize`Financial reports describe your company's condition, support performance evaluation and decisions, and show its credibility. SOFICloud provides complete financial reports with the analysis you need.`,
-    image: `${IMG}/financial-report-3.png`,
+    image: `${IMG}/detail-01-financial-statements.svg`,
     points: [],
     list: [
       { title: $localize`Income Statement`, text: '' },
@@ -61,7 +61,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`General Ledger`,
     intro:
       $localize`Accounting transactions are presented completely and accurately in General Ledger reports, the basis for your financial statements. As transactions are recorded, the system posts them automatically and prepares the accounting reports you need.`,
-    image: `${IMG}/gl-report.png`,
+    image: `${IMG}/detail-02-general-ledger.svg`,
     points: [],
     list: [
       { title: $localize`General Ledger`, text: $localize`(listing by CoA)` },
@@ -79,7 +79,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Chart of Accounts`,
     title: $localize`Multi-Level Chart of Accounts.`,
     accent: $localize`Chart of Accounts`,
-    image: `${IMG}/multi-coa.png`,
+    image: `${IMG}/detail-03-chart-of-accounts.svg`,
     points: [
       {
         title: $localize`Flexible Account Structure`,
@@ -96,7 +96,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Cost Center`,
     title: $localize`Cost Centers by Division and Department.`,
     accent: $localize`Cost Centers`,
-    image: `${IMG}/cost-centre.png`,
+    image: `${IMG}/detail-04-cost-center.svg`,
     points: [
       {
         title: $localize`Deeper Cost Analysis`,
