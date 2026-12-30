@@ -166,7 +166,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Purchase Analysis`,
     title: $localize`Complete Purchase Analysis Reports.`,
     accent: $localize`Purchase Analysis`,
-    image: `${IMG}/purchase-report.png`,
+    image: `${IMG}/detail-09-purchase-report.svg`,
     points: [
       {
         title: $localize`Many Purchase Report Variations`,

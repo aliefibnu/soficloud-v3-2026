@@ -114,6 +114,22 @@
           } @else {
             <img [src]="d.image" alt="{{ d.label }} screen in SOFICloud" i18n-alt loading="lazy">
           }
+          @if (d.secondaryImage; as secondary) {
+            @if (canPreview('details', secondary)) {
+              <button
+                type="button"
+                class="preview-trigger detail-preview secondary-image"
+                (click)="openPreview(secondary, d.label, d.label)"
+                aria-label="View larger: {{ d.label }}"
+                i18n-aria-label
+              >
+                <img [src]="secondary" alt="{{ d.label }} modal in SOFICloud" i18n-alt loading="lazy">
+                <span class="zoom-badge" aria-hidden="true"><mat-icon fontIcon="bi-zoom-in" /></span>
+              </button>
+            } @else {
+              <img class="secondary-image" [src]="secondary" alt="{{ d.label }} modal in SOFICloud" i18n-alt loading="lazy">
+            }
+          }
         } @else {
           <div class="icon-panel"><mat-icon [fontIcon]="d.icon ?? 'bi-box'" /></div>
         }

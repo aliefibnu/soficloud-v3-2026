@@ -72,7 +72,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Auto Journal Recurring`,
     title: $localize`Recurring Journals Posted Every Month.`,
     accent: $localize`Every Month`,
-    image: `${IMG}/recjour-auto.png`,
+    image: `${IMG}/detail-03-auto-recurring.svg`,
     points: [
       {
         title: $localize`Automatic Monthly Journals`,

@@ -136,6 +136,12 @@ h1 {
     height: auto;
     margin: 0;
   }
+  .visual:has(.secondary-image) {
+    gap: 8px;
+
+    .detail-preview,
+    > img { max-width: 520px; }
+  }
 }
 
 /* ---------- Image preview trigger ---------- */

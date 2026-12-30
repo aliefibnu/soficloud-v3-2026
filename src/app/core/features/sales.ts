@@ -38,7 +38,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Sales Quotation (SQ)`,
     title: $localize`Send Complete, Professional Quotations.`,
     accent: $localize`Professional Quotations`,
-    image: `${IMG}/sq.png`,
+    image: `${IMG}/detail-01-sales-quotation.svg`,
     points: [
       {
         title: $localize`Documents for Price Offers`,

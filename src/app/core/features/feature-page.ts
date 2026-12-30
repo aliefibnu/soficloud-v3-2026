@@ -20,6 +20,8 @@ export interface FeatureDetail {
   /** Short items shown as a compact two-column checklist. */
   list?: FeaturePoint[];
   image?: string;
+  /** Optional second screenshot shown below the primary image (e.g. an accompanying modal). */
+  secondaryImage?: string;
   /** Shown in a gradient panel when there is no screenshot. */
   icon?: string;
   /** A small worked example shown under the image. */

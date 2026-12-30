@@ -144,7 +144,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Multi Location & Warehouse`,
     title: $localize`Manage Multiple Locations and Warehouses.`,
     accent: $localize`Locations and Warehouses`,
-    image: `${IMG}/warehouse.png`,
+    image: `${IMG}/detail-07-warehouse.svg`,
     points: [
       {
         title: $localize`Locations and Warehouses`,
@@ -182,7 +182,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Multi Unit of Measurement (UoM)`,
     title: $localize`Buy and Sell in Any Unit.`,
     accent: $localize`Any Unit`,
-    image: `${IMG}/uom.png`,
+    image: `${IMG}/detail-09-multi-uom.svg`,
     points: [
       {
         title: $localize`Define Conversion Units`,

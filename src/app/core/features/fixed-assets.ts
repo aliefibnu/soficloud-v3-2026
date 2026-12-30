@@ -38,7 +38,8 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Automatic Depreciation`,
     title: $localize`Automatic Depreciation Journals.`,
     accent: $localize`Depreciation Journals`,
-    image: `${IMG}/fa-deprec.png`,
+    image: `${IMG}/detail-01-depreciation-journal.svg`,
+    secondaryImage: `${IMG}/detail-01-depreciation-schedule-modal.svg`,
     points: [
       {
         title: $localize`Depreciation and Accumulation Schedule`,
@@ -55,7 +56,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Cost Center`,
     title: $localize`Assign Depreciation to the Right Cost Center.`,
     accent: $localize`Right Cost Center`,
-    image: `${IMG}/fa-cost-centre.png`,
+    image: `${IMG}/detail-02-cost-center.svg`,
     points: [
       {
         title: $localize`Cost Center Schedule for Every Depreciation Period`,
