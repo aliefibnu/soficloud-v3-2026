@@ -344,24 +344,33 @@ describe('App', () => {
 
     const dialog = document.querySelector('mat-dialog-container app-image-preview-dialog')!;
     expect(dialog.querySelector('img')?.getAttribute('src')).toBe('images/accounting-process/detail-01-month-end-closing.svg');
-    expect(dialog.querySelector('.zoom-level')?.textContent?.trim()).toBe('100%');
+    expect(dialog.querySelector('.pct-btn')?.textContent?.trim()).toBe('100%');
 
     dialog.querySelector<HTMLButtonElement>('[aria-label="Zoom in"]')!.click();
     await harness.fixture.whenStable();
-    expect(dialog.querySelector('.zoom-level')?.textContent?.trim()).toBe('125%');
+    expect(dialog.querySelector('.pct-btn')?.textContent?.trim()).toBe('125%');
 
     dialog.querySelector<HTMLButtonElement>('[aria-label="Zoom out"]')!.click();
     await harness.fixture.whenStable();
-    expect(dialog.querySelector('.zoom-level')?.textContent?.trim()).toBe('100%');
+    expect(dialog.querySelector('.pct-btn')?.textContent?.trim()).toBe('100%');
 
     // close dialog cleanly
     dialog.querySelector<HTMLButtonElement>('.close-btn')!.click();
     await harness.fixture.whenStable();
 
-    // keyFeatures slot is disabled by default in IMAGE_PREVIEW_CONFIG
+    // illustrations (detail-04-period-13.svg) must NOT have popup/zoom
+    expect(el.querySelector('#period-13 .preview-trigger')).toBeNull();
+
+    // project-costing uses illustrations & 3D icons — NONE should have popup/zoom
     await harness.navigateByUrl('/features/project-costing');
     const pc = harness.routeNativeElement!;
-    expect(pc.querySelector('#project-master .preview-trigger')).toBeTruthy();
+    expect(pc.querySelector('#project-master .preview-trigger')).toBeNull();
     expect(pc.querySelector('#key-features .preview-trigger')).toBeNull();
+
+    // stock photos must NOT have popup/zoom either
+    await harness.navigateByUrl('/features/ar-ap-module');
+    const arap = harness.routeNativeElement!;
+    expect(arap.querySelector('#aging-analysis .preview-trigger')).toBeTruthy();
+    expect(arap.querySelector('#due-overdue .preview-trigger')).toBeNull();
   });
 });

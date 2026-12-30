@@ -304,3 +304,15 @@ app-language-menu .trigger .mdc-button__label {
 }
 :lang(ko) { word-break: keep-all; }
 :lang(ja) { line-break: strict; }
+
+/* ---------- WhatsApp-style image preview lightbox (CDK overlay) ---------- */
+.cdk-overlay-backdrop.whatsapp-preview-backdrop {
+  background: rgba(11, 20, 26, 0.94);
+  backdrop-filter: blur(6px);
+}
+.cdk-overlay-pane.whatsapp-preview-panel .mat-mdc-dialog-surface {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+}

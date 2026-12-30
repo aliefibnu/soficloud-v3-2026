@@ -3,12 +3,12 @@ import {
   Component,
   ElementRef,
   Injector,
+  computed,
+  inject,
   signal,
   viewChild,
-  inject,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 
 export interface ImagePreviewData {
@@ -17,298 +17,412 @@ export interface ImagePreviewData {
   title: string;
 }
 
-const ZOOM_STEPS = [100, 125, 150, 175, 200, 250] as const;
+const MIN_SCALE = 1;
+const MAX_SCALE = 4;
+const STEP = 0.25;
 
 export function openImagePreview(injector: Injector, data: ImagePreviewData): void {
   injector.get(MatDialog).open(ImagePreviewDialog, {
     data,
-    width: '1120px',
-    maxWidth: 'calc(100vw - 32px)',
-    maxHeight: 'calc(100vh - 32px)',
+    width: '100vw',
+    height: '100vh',
+    maxWidth: '100vw',
+    maxHeight: '100vh',
     autoFocus: 'dialog',
-    panelClass: 'image-preview-dialog-panel',
+    panelClass: 'whatsapp-preview-panel',
+    backdropClass: 'whatsapp-preview-backdrop',
   });
 }
 
+/** Full-viewport WhatsApp-style image lightbox with wheel zoom, double-click zoom, and drag-to-pan. */
 @Component({
   selector: 'app-image-preview-dialog',
-  imports: [MatDialogModule, MatButtonModule, MatIconModule],
+  imports: [MatDialogModule, MatIconModule],
   changeDetection: ChangeDetectionStrategy.Eager,
-  host: { '(keydown)': 'onKeydown($event)' },
+  host: {
+    '(keydown)': 'onKeydown($event)',
+    '(window:pointermove)': 'onPointerMove($event)',
+    '(window:pointerup)': 'onPointerUp()',
+    '(window:pointercancel)': 'onPointerUp()',
+  },
   template: `
-    <header class="preview-head">
-      <h2>{{ data.title }}</h2>
-      <div class="preview-actions">
-        <div class="zoom-controls" role="group" aria-label="Zoom controls" i18n-aria-label>
+    <div class="viewer" (click)="onBackdropClick($event)">
+      <header class="topbar" (click)="$event.stopPropagation()">
+        <span class="title">{{ data.title }}</span>
+
+        <div class="controls" role="group" aria-label="Zoom controls" i18n-aria-label>
           <button
             type="button"
-            class="zoom-btn"
-            [disabled]="zoom() <= minZoom"
-            (click)="zoomOut()"
+            class="icon-btn"
+            [disabled]="scale() <= minScale"
+            (click)="zoomBy(-STEP)"
             aria-label="Zoom out"
             i18n-aria-label
           >
-            <mat-icon fontIcon="bi-dash-lg" />
+            <mat-icon fontIcon="bi-zoom-out" />
           </button>
+
           <button
             type="button"
-            class="zoom-level"
-            (click)="resetZoom()"
-            [attr.aria-label]="'Reset zoom (' + zoom() + '%)'"
-            title="Reset to fit"
+            class="pct-btn"
+            (click)="reset()"
+            [attr.aria-label]="'Reset zoom (' + zoomPercent() + '%)'"
+            title="Reset zoom"
             i18n-title
           >
-            {{ zoom() }}%
+            {{ zoomPercent() }}%
           </button>
+
           <button
             type="button"
-            class="zoom-btn"
-            [disabled]="zoom() >= maxZoom"
-            (click)="zoomIn()"
+            class="icon-btn"
+            [disabled]="scale() >= maxScale"
+            (click)="zoomBy(STEP)"
             aria-label="Zoom in"
             i18n-aria-label
           >
-            <mat-icon fontIcon="bi-plus-lg" />
+            <mat-icon fontIcon="bi-zoom-in" />
+          </button>
+
+          <span class="sep" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="icon-btn close-btn"
+            (click)="close()"
+            aria-label="Close image preview"
+            i18n-aria-label
+          >
+            <mat-icon fontIcon="bi-x-lg" />
           </button>
         </div>
+      </header>
 
-        <button
-          type="button"
-          class="close-btn"
-          mat-dialog-close
-          aria-label="Close image preview"
-          i18n-aria-label
-        >
-          <mat-icon fontIcon="bi-x-lg" />
-        </button>
+      <div
+        #stage
+        class="stage"
+        [class.zoomed]="scale() > 1"
+        [class.dragging]="dragging()"
+        (wheel)="onWheel($event)"
+      >
+        <img
+          #img
+          [src]="data.src"
+          [alt]="data.alt"
+          draggable="false"
+          [style.transform]="transform()"
+          [class.no-transition]="dragging()"
+          (click)="$event.stopPropagation()"
+          (dblclick)="onDoubleClick($event)"
+          (pointerdown)="onPointerDown($event)"
+        />
       </div>
-    </header>
-
-    <div class="preview-stage" [class.zoomed]="zoom() > 100">
-      <img
-        #previewImg
-        [src]="data.src"
-        [alt]="data.alt"
-        [style.width.px]="scaledWidth()"
-        (dblclick)="toggleZoom()"
-      />
     </div>
   `,
   styles: `
     :host {
-      display: flex;
-      flex-direction: column;
-      max-height: calc(100vh - 32px);
-      background: #fff;
-      border-radius: 16px;
-      overflow: hidden;
+      display: block;
+      width: 100vw;
+      height: 100vh;
     }
 
-    .preview-head {
+    .viewer {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      color: #f1f5f9;
+      user-select: none;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 12px 16px 12px 20px;
-      border-bottom: 1px solid var(--border);
-      background: #fff;
+      height: 60px;
+      padding: 0 20px;
+      background: linear-gradient(180deg, rgba(11, 20, 26, 0.78), rgba(11, 20, 26, 0));
       flex: none;
     }
 
-    h2 {
-      margin: 0;
+    .title {
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--dark);
-      letter-spacing: -0.01em;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    .preview-actions {
-      display: flex;
+    .controls {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 2px;
       flex: none;
     }
 
-    .zoom-controls {
-      display: inline-flex;
-      align-items: center;
-      height: 36px;
-      padding: 2px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--light);
-    }
-
-    .zoom-btn,
-    .zoom-level,
-    .close-btn {
+    .icon-btn,
+    .pct-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border: 0;
       background: transparent;
-      color: var(--dark);
+      color: rgba(255, 255, 255, 0.9);
       font: inherit;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-
-      &:focus-visible {
-        outline: 2px solid var(--primary);
-        outline-offset: 2px;
-      }
-    }
-
-    .zoom-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      font-size: 14px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
 
       &:hover:not(:disabled) {
-        background: var(--tint);
-        color: var(--primary);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      &:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.75);
+        outline-offset: 2px;
       }
 
       &:disabled {
-        opacity: 0.35;
+        opacity: 0.32;
         cursor: default;
       }
     }
 
-    .zoom-level {
-      min-width: 50px;
-      height: 30px;
-      padding: 0 6px;
-      border-radius: 6px;
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
+    }
+
+    .pct-btn {
+      min-width: 52px;
+      height: 32px;
+      padding: 0 8px;
       font-size: 12px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: var(--dark);
-
-      &:hover {
-        background: var(--tint);
-        color: var(--primary);
-      }
+      color: rgba(255, 255, 255, 0.88);
     }
 
-    .close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      font-size: 15px;
-      color: var(--muted);
-
-      &:hover {
-        background: var(--tint);
-        color: var(--primary);
-      }
+    .sep {
+      width: 1px;
+      height: 20px;
+      margin: 0 6px;
+      background: rgba(255, 255, 255, 0.2);
     }
 
-    .preview-stage {
+    .stage {
       flex: 1 1 auto;
-      min-height: 220px;
-      max-height: calc(100vh - 96px);
-      overflow: auto;
+      min-height: 0;
       display: flex;
-      padding: 20px;
-      background: var(--light);
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px 28px 28px;
+      touch-action: none;
     }
 
-    .preview-stage img {
+    .stage img {
       display: block;
-      margin: auto;
-      max-width: 100%;
-      max-height: calc(100vh - 136px);
+      max-width: min(1160px, 100%);
+      max-height: 100%;
       width: auto;
       height: auto;
       object-fit: contain;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      transform-origin: center center;
+      transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
       cursor: zoom-in;
-      user-select: none;
+      will-change: transform;
     }
 
-    .preview-stage.zoomed img {
-      max-width: none;
-      max-height: none;
-      cursor: zoom-out;
+    .stage img.no-transition {
+      transition: none;
+    }
+
+    .stage.zoomed img {
+      cursor: grab;
+    }
+
+    .stage.zoomed.dragging img {
+      cursor: grabbing;
     }
 
     @media (max-width: 600px) {
-      .preview-head {
-        padding: 10px 12px 10px 14px;
-        gap: 10px;
+      .topbar {
+        height: 54px;
+        padding: 0 10px 0 14px;
       }
-      h2 {
-        font-size: 14px;
+      .title {
+        font-size: 13px;
       }
-      .zoom-level {
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+      }
+      .pct-btn {
         min-width: 44px;
         font-size: 11px;
       }
-      .preview-stage {
-        padding: 12px;
+      .stage {
+        padding: 8px 12px 16px;
       }
     }
   `,
 })
 export class ImagePreviewDialog {
+  private readonly dialogRef = inject(MatDialogRef<ImagePreviewDialog>);
   protected readonly data = inject<ImagePreviewData>(MAT_DIALOG_DATA);
-  protected readonly minZoom = ZOOM_STEPS[0];
-  protected readonly maxZoom = ZOOM_STEPS[ZOOM_STEPS.length - 1];
-  protected readonly zoom = signal<number>(ZOOM_STEPS[0]);
-  protected readonly scaledWidth = signal<number | null>(null);
+  protected readonly minScale = MIN_SCALE;
+  protected readonly maxScale = MAX_SCALE;
+  protected readonly STEP = STEP;
 
-  private baseWidth: number | null = null;
-  private readonly imgRef = viewChild<ElementRef<HTMLImageElement>>('previewImg');
+  protected readonly scale = signal(1);
+  protected readonly panX = signal(0);
+  protected readonly panY = signal(0);
+  protected readonly dragging = signal(false);
 
-  protected zoomIn(): void {
-    const idx = ZOOM_STEPS.findIndex((s) => s > this.zoom());
-    if (idx >= 0) this.applyZoom(ZOOM_STEPS[idx]);
+  protected readonly zoomPercent = computed(() => Math.round(this.scale() * 100));
+  protected readonly transform = computed(
+    () => `translate3d(${this.panX()}px, ${this.panY()}px, 0) scale(${this.scale()})`,
+  );
+
+  private readonly stageRef = viewChild<ElementRef<HTMLElement>>('stage');
+  private readonly imgRef = viewChild<ElementRef<HTMLImageElement>>('img');
+
+  private dragStartX = 0;
+  private dragStartY = 0;
+  private originPanX = 0;
+  private originPanY = 0;
+  private pointerId: number | null = null;
+
+  protected close(): void {
+    this.dialogRef.close();
   }
 
-  protected zoomOut(): void {
-    const next = [...ZOOM_STEPS].reverse().find((s) => s < this.zoom());
-    if (next !== undefined) this.applyZoom(next);
+  protected onBackdropClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget || event.target === this.stageRef()?.nativeElement) {
+      this.close();
+    }
   }
 
-  protected resetZoom(): void {
-    this.applyZoom(this.minZoom);
+  protected zoomBy(delta: number, clientX?: number, clientY?: number): void {
+    this.setScale(this.scale() + delta, clientX, clientY);
   }
 
-  protected toggleZoom(): void {
-    this.applyZoom(this.zoom() > this.minZoom ? this.minZoom : 175);
+  protected reset(): void {
+    this.scale.set(1);
+    this.panX.set(0);
+    this.panY.set(0);
+  }
+
+  protected onDoubleClick(event: MouseEvent): void {
+    event.stopPropagation();
+    if (this.scale() > 1) {
+      this.reset();
+    } else {
+      this.setScale(2, event.clientX, event.clientY);
+    }
+  }
+
+  protected onWheel(event: WheelEvent): void {
+    event.preventDefault();
+    const delta = event.deltaY < 0 ? STEP : -STEP;
+    this.zoomBy(delta, event.clientX, event.clientY);
+  }
+
+  protected onPointerDown(event: PointerEvent): void {
+    if (this.scale() <= 1 || event.button !== 0) return;
+    event.preventDefault();
+    this.dragging.set(true);
+    this.pointerId = event.pointerId;
+    this.dragStartX = event.clientX;
+    this.dragStartY = event.clientY;
+    this.originPanX = this.panX();
+    this.originPanY = this.panY();
+  }
+
+  protected onPointerMove(event: PointerEvent): void {
+    if (!this.dragging() || event.pointerId !== this.pointerId) return;
+    const nextX = this.originPanX + (event.clientX - this.dragStartX);
+    const nextY = this.originPanY + (event.clientY - this.dragStartY);
+    const clamped = this.clampPan(nextX, nextY, this.scale());
+    this.panX.set(clamped.x);
+    this.panY.set(clamped.y);
+  }
+
+  protected onPointerUp(): void {
+    this.dragging.set(false);
+    this.pointerId = null;
   }
 
   protected onKeydown(event: KeyboardEvent): void {
     if (event.key === '+' || event.key === '=') {
       event.preventDefault();
-      this.zoomIn();
+      this.zoomBy(STEP);
     } else if (event.key === '-') {
       event.preventDefault();
-      this.zoomOut();
+      this.zoomBy(-STEP);
     } else if (event.key === '0') {
       event.preventDefault();
-      this.resetZoom();
+      this.reset();
     }
   }
 
-  private applyZoom(next: number): void {
-    if (next <= this.minZoom) {
-      this.baseWidth = null;
-      this.scaledWidth.set(null);
-      this.zoom.set(this.minZoom);
+  private setScale(raw: number, clientX?: number, clientY?: number): void {
+    const prev = this.scale();
+    const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.round(raw * 100) / 100));
+    if (next === prev) return;
+    if (next === 1) {
+      this.reset();
       return;
     }
-    if (this.baseWidth === null) {
-      const el = this.imgRef()?.nativeElement;
-      const measured = el ? el.getBoundingClientRect().width : 0;
-      if (measured > 0) this.baseWidth = measured;
+
+    let nextX = this.panX();
+    let nextY = this.panY();
+    const stage = this.stageRef()?.nativeElement;
+    if (stage && clientX !== undefined && clientY !== undefined) {
+      // Keep the clicked/wheeled point visually anchored while zooming, like WhatsApp.
+      const rect = stage.getBoundingClientRect();
+      const offsetX = clientX - (rect.left + rect.width / 2);
+      const offsetY = clientY - (rect.top + rect.height / 2);
+      const ratio = next / prev;
+      nextX = offsetX - (offsetX - nextX) * ratio;
+      nextY = offsetY - (offsetY - nextY) * ratio;
+    } else {
+      const ratio = next / prev;
+      nextX *= ratio;
+      nextY *= ratio;
     }
-    this.zoom.set(next);
-    this.scaledWidth.set(this.baseWidth ? Math.round((this.baseWidth * next) / 100) : null);
+
+    const clamped = this.clampPan(nextX, nextY, next);
+    this.scale.set(next);
+    this.panX.set(clamped.x);
+    this.panY.set(clamped.y);
+  }
+
+  private clampPan(x: number, y: number, scale: number): { x: number; y: number } {
+    const stage = this.stageRef()?.nativeElement;
+    const img = this.imgRef()?.nativeElement;
+    if (!stage || !img) return { x, y };
+
+    const sRect = stage.getBoundingClientRect();
+    const baseW = img.offsetWidth;
+    const baseH = img.offsetHeight;
+    const maxX = Math.max(0, (baseW * scale - sRect.width + 48) / 2);
+    const maxY = Math.max(0, (baseH * scale - sRect.height + 48) / 2);
+    return {
+      x: Math.min(maxX, Math.max(-maxX, x)),
+      y: Math.min(maxY, Math.max(-maxY, y)),
+    };
   }
 }
