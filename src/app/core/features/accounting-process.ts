@@ -40,7 +40,7 @@ const DETAILS: FeatureDetail[] = [
     accent: $localize`Financial Reports`,
     intro:
       $localize`Close the monthly books to post all accounting transactions. The system prepares journals, ledgers, the trial balance and all financial statements quickly and accurately. Most of the work is automatic; your job is to make sure all data has been entered correctly.`,
-    image: `${IMG}/gl-process.png`,
+    image: `${IMG}/detail-01-month-end-closing.svg`,
     points: [],
     list: [
       { title: $localize`CoA Mapping`, text: $localize`& auto journal` },
@@ -57,7 +57,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Period Control`,
     title: $localize`Protect Closed Accounting Periods.`,
     accent: $localize`Closed Accounting Periods`,
-    image: `${IMG}/setup-menu.png`,
+    image: `${IMG}/detail-02-period-control.svg`,
     points: [
       {
         title: $localize`Closing the Books`,
@@ -74,7 +74,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`Journal Types`,
     title: $localize`Classify Transactions With Journal Types.`,
     accent: $localize`Journal Types`,
-    image: `${IMG}/journal-type.png`,
+    image: `${IMG}/detail-03-journal-type.svg`,
     points: [
       {
         title: $localize`5 Main Journal Types`,
@@ -91,7 +91,7 @@ const DETAILS: FeatureDetail[] = [
     label: $localize`13th Period`,
     title: $localize`A 13th Accounting Period for Adjustments.`,
     accent: $localize`13th Accounting Period`,
-    image: `${IMG}/period-acc-13.png`,
+    image: `${IMG}/detail-04-period-13.svg`,
     points: [
       {
         title: $localize`What Is the 13th Period?`,
