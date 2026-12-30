@@ -1,10 +1,11 @@
-import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Injector, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { Cta } from '../../sections/cta/cta';
 import { FeatureDetail, FeaturePageContent } from '../../core/features/feature-page';
+import { ImagePreviewSlot, isImagePreviewEnabled } from '../../core/features/image-preview-config';
 import { FEATURE_LINKS } from '../../core/site-content';
 
 /** Split a title so its accent phrase can be rendered in the brand colour. */
@@ -26,6 +27,7 @@ function splitTitle(d: FeatureDetail): [string, string, string] {
   styleUrl: './feature-page.scss',
 })
 export class FeaturePage {
+  private readonly injector = inject(Injector);
   readonly content = input.required<FeaturePageContent>();
 
   /** Related feature pages, resolved to their menu entries. */
@@ -48,4 +50,14 @@ export class FeaturePage {
   protected readonly details = computed(() =>
     this.content().details.map((d) => ({ ...d, titleParts: splitTitle(d) })),
   );
+
+  protected canPreview(slot: ImagePreviewSlot, image?: string): boolean {
+    return isImagePreviewEnabled(slot, image);
+  }
+
+  /** Loaded on first click so MatDialog stays out of the initial bundle. */
+  protected async openPreview(src: string, title: string, alt: string): Promise<void> {
+    const { openImagePreview } = await import('./image-preview-dialog');
+    openImagePreview(this.injector, { src, title, alt });
+  }
 }

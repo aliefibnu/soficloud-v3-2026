@@ -331,4 +331,46 @@ describe('App', () => {
     // footer only: not in the header
     expect(fixture.nativeElement.querySelector('app-navbar a[href="/customers"]')).toBeNull();
   });
+
+  it('should open and zoom feature images in a popup dialog, respecting disabled slots', async () => {
+    const harness = await RouterTestingHarness.create('/features/accounting-process');
+    const el = harness.routeNativeElement!;
+    const trigger = el.querySelector<HTMLButtonElement>('#month-end-closing .preview-trigger')!;
+    expect(trigger).toBeTruthy();
+
+    trigger.click();
+    await vi.waitFor(() => expect(document.querySelector('mat-dialog-container app-image-preview-dialog')).toBeTruthy());
+    await harness.fixture.whenStable();
+
+    const dialog = document.querySelector('mat-dialog-container app-image-preview-dialog')!;
+    expect(dialog.querySelector('img')?.getAttribute('src')).toBe('images/accounting-process/detail-01-month-end-closing.svg');
+    expect(dialog.querySelector('.pct-btn')?.textContent?.trim()).toBe('100%');
+
+    dialog.querySelector<HTMLButtonElement>('[aria-label="Zoom in"]')!.click();
+    await harness.fixture.whenStable();
+    expect(dialog.querySelector('.pct-btn')?.textContent?.trim()).toBe('125%');
+
+    dialog.querySelector<HTMLButtonElement>('[aria-label="Zoom out"]')!.click();
+    await harness.fixture.whenStable();
+    expect(dialog.querySelector('.pct-btn')?.textContent?.trim()).toBe('100%');
+
+    // close dialog cleanly
+    dialog.querySelector<HTMLButtonElement>('.close-btn')!.click();
+    await harness.fixture.whenStable();
+
+    // illustrations (detail-04-period-13.svg) must NOT have popup/zoom
+    expect(el.querySelector('#period-13 .preview-trigger')).toBeNull();
+
+    // project-costing uses illustrations & 3D icons — NONE should have popup/zoom
+    await harness.navigateByUrl('/features/project-costing');
+    const pc = harness.routeNativeElement!;
+    expect(pc.querySelector('#project-master .preview-trigger')).toBeNull();
+    expect(pc.querySelector('#key-features .preview-trigger')).toBeNull();
+
+    // stock photos must NOT have popup/zoom either
+    await harness.navigateByUrl('/features/ar-ap-module');
+    const arap = harness.routeNativeElement!;
+    expect(arap.querySelector('#aging-analysis .preview-trigger')).toBeTruthy();
+    expect(arap.querySelector('#due-overdue .preview-trigger')).toBeNull();
+  });
 });

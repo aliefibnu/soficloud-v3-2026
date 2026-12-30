@@ -49,7 +49,20 @@
       <div class="grid" style="--cols-md: 3">
         @for (item of highlights.items; track $index) {
           <mat-card class="soft-card highlight">
-            <img [src]="item.image" alt="{{ item.title }} screen in SOFICloud" i18n-alt loading="lazy">
+            @if (canPreview('highlights', item.image)) {
+              <button
+                type="button"
+                class="preview-trigger highlight-preview"
+                (click)="openPreview(item.image, item.title, item.title)"
+                aria-label="View larger: {{ item.title }}"
+                i18n-aria-label
+              >
+                <img [src]="item.image" alt="{{ item.title }} screen in SOFICloud" i18n-alt loading="lazy">
+                <span class="zoom-badge" aria-hidden="true"><mat-icon fontIcon="bi-zoom-in" /></span>
+              </button>
+            } @else {
+              <img [src]="item.image" alt="{{ item.title }} screen in SOFICloud" i18n-alt loading="lazy">
+            }
             <mat-icon class="card-icon" [fontIcon]="item.icon" />
             <h4>{{ item.title }}</h4>
             <p>{{ item.text }}</p>
@@ -87,7 +100,20 @@
     <div class="container split" [class.reverse]="odd" style="--split: 1fr 1fr">
       <div class="visual">
         @if (d.image) {
-          <img [src]="d.image" alt="{{ d.label }} screen in SOFICloud" i18n-alt loading="lazy">
+          @if (canPreview('details', d.image)) {
+            <button
+              type="button"
+              class="preview-trigger detail-preview"
+              (click)="openPreview(d.image, d.label, d.label)"
+              aria-label="View larger: {{ d.label }}"
+              i18n-aria-label
+            >
+              <img [src]="d.image" alt="{{ d.label }} screen in SOFICloud" i18n-alt loading="lazy">
+              <span class="zoom-badge" aria-hidden="true"><mat-icon fontIcon="bi-zoom-in" /></span>
+            </button>
+          } @else {
+            <img [src]="d.image" alt="{{ d.label }} screen in SOFICloud" i18n-alt loading="lazy">
+          }
         } @else {
           <div class="icon-panel"><mat-icon [fontIcon]="d.icon ?? 'bi-box'" /></div>
         }
@@ -161,7 +187,20 @@
       <div class="grid sm" style="--cols-sm: 2; --cols-lg: 4">
         @for (item of kf.items; track $index; let i = $index) {
           <div class="key-feature">
-            <img [src]="item.image" alt="" loading="lazy">
+            @if (canPreview('keyFeatures', item.image)) {
+              <button
+                type="button"
+                class="preview-trigger key-feature-preview"
+                (click)="openPreview(item.image, item.title, item.title)"
+                aria-label="View larger: {{ item.title }}"
+                i18n-aria-label
+              >
+                <img [src]="item.image" alt="" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true"><mat-icon fontIcon="bi-zoom-in" /></span>
+              </button>
+            } @else {
+              <img [src]="item.image" alt="" loading="lazy">
+            }
             <small>{{ (i + 1).toString().padStart(2, '0') }}</small>
             <h5>{{ item.title }}</h5>
             <p>{{ item.text }}</p>
